@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOCUS — Projeto UI/UX</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --grafite-base: #0F1419;
+    --grafite-surface: #1A1F26;
+    --grafite-card: #242B33;
+    --grafite-border: #3A4450;
+    --teal-dark: #134E4A;
+    --teal-primary: #0D9488;
+    --teal-light: #14B8A6;
+    --teal-soft: #A7F3D0;
+    --blue-dark: #1E40AF;
+    --blue-primary: #2563EB;
+    --blue-light: #3B82F6;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-tertiary: #64748B;
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --purple: #A855F7;
+    --pink: #EC4899;
+
+    /* Override Bootstrap dark theme variables */
+    --bs-body-bg: var(--grafite-base);
+    --bs-body-color: var(--text-primary);
+    --bs-primary: var(--teal-primary);
+    --bs-primary-rgb: 13, 148, 136;
+    --bs-border-color: var(--grafite-card);
+    --bs-secondary-color: var(--text-secondary);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--grafite-base);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono { font-family: 'Space Mono', monospace !important; }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+  }
+
+  /* === NAVBAR CUSTOM === */
+  .navbar-custom {
+    backdrop-filter: blur(20px);
+    background: rgba(15, 20, 25, 0.75) !important;
+    border-bottom: 1px solid rgba(58, 68, 80, 0.4);
+    padding: 16px 0;
+  }
+  .brand-logo-sq {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--teal-primary);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .navbar-custom .nav-link {
+    color: var(--text-secondary) !important;
+    font-size: 14px;
+    padding: 8px 16px !important;
+    transition: color 0.2s;
+  }
+  .navbar-custom .nav-link:hover { color: var(--text-primary) !important; }
+  .navbar-custom .navbar-toggler {
+    border-color: var(--grafite-border);
+    padding: 6px 10px;
+  }
+  .navbar-custom .navbar-toggler:focus { box-shadow: none; }
+  .btn-teal {
+    background: var(--teal-primary);
+    color: var(--text-primary);
+    border: none;
+    font-weight: 500;
+  }
+  .btn-teal:hover {
+    background: var(--teal-light);
+    color: var(--text-primary);
+  }
+  .btn-outline-custom {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--grafite-border);
+  }
+  .btn-outline-custom:hover {
+    background: var(--grafite-card);
+    color: var(--text-primary);
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    padding: 160px 0 80px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-bg-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.3;
+    pointer-events: none; z-index: 0;
+  }
+  .hero-bg-blob.a {
+    top: -100px; right: 5%;
+    width: 500px; height: 500px;
+    background: var(--teal-primary);
+  }
+  .hero-bg-blob.b {
+    bottom: -150px; left: -100px;
+    width: 600px; height: 600px;
+    background: var(--blue-primary);
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; opacity: 0.04;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--text-primary) 1px, transparent 1px),
+      linear-gradient(90deg, var(--text-primary) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(13, 148, 136, 0.1);
+    border: 1px solid rgba(13, 148, 136, 0.3);
+    padding: 8px 16px; border-radius: 20px;
+    color: var(--teal-light);
+    font-size: 11px; letter-spacing: 0.5px; font-weight: 500;
+    margin-bottom: 32px;
+  }
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal-light);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+  .accent { color: var(--teal-light); }
+  .hero-description {
+    font-size: clamp(16px, 1.5vw, 22px);
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-stat {
+    padding-left: 16px;
+    border-left: 2px solid var(--teal-primary);
+  }
+  .hero-stat-num {
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* === SECTIONS === */
+  section.block {
+    padding: clamp(60px, 10vw, 120px) 0;
+    position: relative;
+  }
+  .screen-section { border-top: 1px solid var(--grafite-card); }
+  .section-num {
+    font-family: 'Space Mono', monospace; font-weight: 700;
+    color: var(--teal-light); font-size: 12px; letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(32px, 4.5vw, 64px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+  }
+  .section-subtitle {
+    font-size: clamp(15px, 1.2vw, 18px);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* === PANELS === */
+  .panel-custom {
+    background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card);
+    border-radius: 16px;
+    padding: clamp(20px, 3vw, 40px);
+  }
+  .panel-label {
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--text-tertiary);
+    font-weight: 500; margin-bottom: 24px;
+  }
+
+  /* === COLOR RAMP === */
+  .ramp-name { font-size: 14px; font-weight: 500; }
+  .ramp-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+  .swatch {
+    height: 62px; border-radius: 8px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8px;
+    font-size: 9px; font-family: 'Space Mono', monospace; font-weight: 700;
+  }
+
+  /* === TYPOGRAPHY SAMPLE === */
+  .typo-sample {
+    border-bottom: 1px solid var(--grafite-card);
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+  }
+  .typo-sample:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .typo-title-space-g {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 500; letter-spacing: -1px; line-height: 1;
+  }
+  .typo-title-space-m {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700; color: var(--teal-light); letter-spacing: 1px;
+  }
+  .typo-info { color: var(--text-secondary); font-size: 12px; margin-top: 10px; }
+
+  /* === SCREEN SHOWCASE === */
+  .screen-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(13, 148, 136, 0.1);
+    border: 1px solid rgba(13, 148, 136, 0.3);
+    padding: 6px 12px; border-radius: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    color: var(--teal-light); letter-spacing: 1.5px; margin-bottom: 20px;
+  }
+  .screen-title {
+    font-size: clamp(26px, 3.5vw, 44px);
+    letter-spacing: -1px; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .screen-desc {
+    font-size: clamp(14px, 1.1vw, 16px);
+    color: var(--text-secondary); line-height: 1.7;
+    margin-bottom: 32px; font-weight: 300;
+  }
+
+  .feature-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+  .feature-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(13, 148, 136, 0.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .feature-content h4 {
+    font-size: 14px; font-weight: 500; margin-bottom: 4px;
+  }
+  .feature-content p {
+    font-size: 13px; color: var(--text-secondary);
+    line-height: 1.5; font-weight: 300; margin: 0;
+  }
+
+  /* === MOCKUP === */
+  .screen-mockup {
+    background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow:
+      0 30px 80px -20px rgba(13, 148, 136, 0.15),
+      0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  }
+  .mockup-dots { display: flex; gap: 6px; margin-bottom: 10px; padding-left: 4px; }
+  .mockup-dots div { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-frame {
+    background: var(--grafite-base); border-radius: 10px; overflow: hidden;
+    font-size: 11px;
+  }
+
+  /* === MOCKUP NAV === */
+  .m-nav {
+    background: var(--grafite-surface);
+    padding: 10px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--grafite-card);
+    flex-wrap: wrap; gap: 8px;
+  }
+  .m-brand { display: flex; align-items: center; gap: 7px; }
+  .m-logo {
+    width: 24px; height: 24px; border-radius: 7px;
+    background: var(--teal-primary);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .m-brand-text { font-size: 12px; font-weight: 500; }
+  .m-nav-links { display: flex; gap: 14px; align-items: center; }
+  .m-nav-link { color: var(--text-secondary); font-size: 10px; }
+  .m-nav-link.active {
+    color: var(--text-primary); font-weight: 500;
+    border-bottom: 2px solid var(--teal-primary); padding-bottom: 3px;
+  }
+  .m-nav-right { display: flex; align-items: center; gap: 8px; }
+  .m-streak {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 2px 7px; border-radius: 10px;
+  }
+  .m-streak-num { color: var(--warning); font-size: 9px; font-weight: 700; font-family: 'Space Mono', monospace; }
+  .m-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--blue-primary);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-primary); font-size: 9px; font-weight: 500;
+  }
+
+  /* === DASHBOARD MOCKUP === */
+  .dash-main { padding: 16px; }
+  .dash-hero { margin-bottom: 14px; }
+  .dash-hero h2 { color: var(--text-primary); font-size: 17px; font-weight: 500; margin-bottom: 3px; letter-spacing: -0.3px; }
+  .dash-hero p { color: var(--text-secondary); font-size: 10px; margin-bottom: 10px; }
+  .dash-progress-row { display: flex; align-items: center; gap: 10px; }
+  .dash-progress-bar { flex: 1; height: 5px; background: var(--grafite-card); border-radius: 3px; overflow: hidden; }
+  .dash-progress-fill { height: 100%; width: 62%; background: var(--teal-primary); border-radius: 3px; }
+  .dash-progress-num { color: var(--teal-light); font-size: 10px; font-weight: 700; font-family: 'Space Mono', monospace; }
+
+  .dash-card {
+    background: var(--grafite-surface); border: 1px solid var(--grafite-card);
+    border-radius: 8px; padding: 11px; height: 100%;
+  }
+  .dash-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  .dash-card-title { color: var(--text-primary); font-size: 11px; font-weight: 500; }
+  .dash-subj-list { display: flex; flex-direction: column; gap: 6px; }
+  .dash-subj { display: flex; align-items: center; gap: 8px; }
+  .dash-subj-icon {
+    width: 22px; height: 22px; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dash-subj-icon.teal { background: rgba(13, 148, 136, 0.15); }
+  .dash-subj-icon.blue { background: rgba(37, 99, 235, 0.15); }
+  .dash-subj-icon.warning { background: rgba(245, 158, 11, 0.15); }
+  .dash-subj-name { color: var(--text-primary); font-size: 10px; }
+
+  .dash-pomo {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-primary) 100%);
+    border-radius: 8px; padding: 11px; height: 100%;
+  }
+  .dash-pomo-label { color: var(--teal-soft); font-size: 9px; font-weight: 500; letter-spacing: 0.5px; }
+  .dash-pomo-time { color: var(--text-primary); font-size: 22px; font-weight: 700; font-family: 'Space Mono', monospace; letter-spacing: 1px; margin: 4px 0 2px; }
+  .dash-pomo-sub { color: var(--teal-soft); font-size: 9px; margin-bottom: 8px; }
+  .dash-pomo-btn {
+    background: var(--text-primary); color: var(--teal-dark);
+    border: none; border-radius: 5px; padding: 4px 9px; font-size: 9px; font-weight: 500;
+    font-family: inherit; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+  }
+
+  .dash-task-list { display: flex; flex-direction: column; gap: 7px; }
+  .dash-task { display: flex; align-items: center; gap: 7px; }
+  .dash-cb {
+    width: 11px; height: 11px; border-radius: 3px;
+    border: 1.5px solid var(--grafite-border); flex-shrink: 0;
+  }
+  .dash-cb.teal { border-color: var(--teal-primary); }
+  .dash-cb.done {
+    background: var(--teal-primary); border-color: var(--teal-primary);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dash-task-text { color: var(--text-primary); font-size: 10px; flex: 1; }
+  .dash-task-text.done { color: var(--text-secondary); text-decoration: line-through; }
+  .dash-task-deadline { font-size: 9px; }
+  .dash-task-deadline.danger { color: var(--danger); }
+  .dash-task-deadline.warning { color: var(--warning); }
+  .dash-task-deadline.muted { color: var(--text-secondary); }
+  .dash-task.done { opacity: 0.5; }
+
+  .dash-badge {
+    background: rgba(239, 68, 68, 0.15); color: var(--danger);
+    font-size: 8px; padding: 2px 6px; border-radius: 8px; font-weight: 500;
+  }
+
+  .dash-schedule { display: flex; flex-direction: column; gap: 7px; }
+  .dash-sch-item { display: flex; gap: 8px; align-items: flex-start; }
+  .dash-sch-time {
+    color: var(--text-secondary); font-size: 9px; font-family: 'Space Mono', monospace;
+    font-weight: 700; width: 30px; padding-top: 2px;
+  }
+  .dash-sch-content { padding-left: 7px; flex: 1; }
+  .dash-sch-content.teal { border-left: 2px solid var(--teal-primary); }
+  .dash-sch-content.blue { border-left: 2px solid var(--blue-primary); }
+  .dash-sch-content.warning { border-left: 2px solid var(--warning); }
+  .dash-sch-name { color: var(--text-primary); font-size: 10px; font-weight: 500; }
+  .dash-sch-room { color: var(--text-secondary); font-size: 9px; margin-top: 1px; }
+
+  .dash-stat {
+    background: var(--grafite-surface); border: 1px solid var(--grafite-card);
+    border-radius: 6px; padding: 10px; height: 100%;
+  }
+  .dash-stat-label { color: var(--text-secondary); font-size: 8px; letter-spacing: 0.3px; margin-bottom: 3px; }
+  .dash-stat-value { color: var(--text-primary); font-size: 11px; font-weight: 500; }
+  .dash-stat-sub { font-size: 9px; margin-top: 2px; font-family: 'Space Mono', monospace; font-weight: 700; }
+  .dash-stat-sub.danger { color: var(--danger); }
+  .dash-stat-sub.teal { color: var(--teal-light); }
+
+  .dash-btn-sec {
+    background: transparent; color: var(--text-primary);
+    border: 1px solid var(--grafite-border); border-radius: 6px;
+    padding: 6px 11px; font-size: 10px; font-family: inherit; cursor: pointer;
+  }
+  .dash-btn-pri {
+    background: var(--teal-primary); color: var(--text-primary);
+    border: none; border-radius: 6px; padding: 6px 11px; font-size: 10px;
+    font-weight: 500; font-family: inherit; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+  }
+
+  /* === TASKS MOCKUP === */
+  .tasks-grid { display: grid; grid-template-columns: 150px 1fr; min-height: 440px; }
+  .tasks-sidebar {
+    background: var(--grafite-surface); border-right: 1px solid var(--grafite-card);
+    padding: 12px 10px;
+  }
+  .sb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sb-title { color: var(--text-primary); font-size: 11px; font-weight: 500; }
+  .sb-count { color: var(--text-secondary); font-size: 9px; font-family: 'Space Mono', monospace; font-weight: 700; }
+  .sb-search {
+    background: var(--grafite-base); border: 1px solid var(--grafite-card);
+    border-radius: 5px; padding: 5px 7px; display: flex; align-items: center; gap: 5px;
+    margin-bottom: 10px; font-size: 9px; color: var(--text-tertiary);
+  }
+  .sb-list { display: flex; flex-direction: column; gap: 3px; }
+  .sb-item { padding: 6px; border-radius: 3px; display: flex; justify-content: space-between; align-items: center; }
+  .sb-item-sel { background: rgba(13, 148, 136, 0.15); border-left: 2px solid var(--teal-primary); padding: 6px; }
+  .sb-item-left { display: flex; align-items: center; gap: 5px; }
+  .sb-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .sb-name { color: var(--text-primary); font-size: 10px; }
+  .sb-name-sel { font-weight: 500; }
+  .sb-badge-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); font-size: 8px; padding: 1px 5px; border-radius: 6px; font-weight: 500; }
+  .sb-badge-muted { color: var(--text-secondary); font-size: 8px; font-weight: 500; }
+  .sb-progress { height: 2px; background: var(--grafite-base); border-radius: 1px; overflow: hidden; margin-top: 5px; }
+  .sb-progress-fill { width: 60%; height: 100%; background: var(--teal-light); }
+  .sb-progress-text { color: var(--text-secondary); font-size: 8px; font-family: 'Space Mono', monospace; font-weight: 700; margin-top: 3px; }
+
+  .tasks-main { padding: 14px 16px; }
+  .tm-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tm-icon {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: rgba(13, 148, 136, 0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tm-title { color: var(--text-primary); font-size: 15px; font-weight: 500; letter-spacing: -0.3px; }
+  .tm-subtitle { color: var(--text-secondary); font-size: 9px; margin-top: 1px; }
+  .tm-cta { margin-left: auto; background: var(--teal-primary); color: var(--text-primary); border: none; border-radius: 5px; padding: 5px 10px; font-size: 10px; font-weight: 500; font-family: inherit; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+
+  .tm-tabs { display: flex; gap: 14px; border-bottom: 1px solid var(--grafite-card); margin-bottom: 10px; }
+  .tm-tab { color: var(--text-secondary); font-size: 10px; padding-bottom: 6px; }
+  .tm-tab.active { color: var(--text-primary); font-weight: 500; border-bottom: 2px solid var(--teal-primary); }
+
+  .tm-filters { display: flex; gap: 5px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tm-pill {
+    color: var(--text-secondary); font-size: 9px; padding: 3px 7px; border-radius: 8px;
+    border: 1px solid var(--grafite-card);
+  }
+  .tm-pill.active { background: var(--grafite-card); color: var(--text-primary); font-weight: 500; border: none; }
+  .tm-pill.danger { color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
+
+  .task-card { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 8px; padding: 10px; margin-bottom: 7px; }
+  .task-card.expanded { border-color: rgba(13, 148, 136, 0.4); }
+  .task-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
+  .task-cb {
+    width: 13px; height: 13px; border-radius: 3px; margin-top: 2px; flex-shrink: 0;
+    border: 1.5px solid var(--teal-primary);
+  }
+  .task-cb.unchecked { border-color: var(--grafite-border); }
+  .task-cb.checked { background: var(--teal-primary); display: flex; align-items: center; justify-content: center; }
+  .task-body { flex: 1; }
+  .task-row1 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; flex-wrap: wrap; gap: 4px; }
+  .task-title { color: var(--text-primary); font-size: 11px; font-weight: 500; }
+  .task-title.done { color: var(--text-secondary); text-decoration: line-through; }
+  .task-tags { display: flex; gap: 4px; }
+  .task-tag { font-size: 8px; padding: 1px 6px; border-radius: 7px; font-weight: 500; }
+  .tag-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+  .tag-warning { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+  .tag-blue { background: rgba(59, 130, 246, 0.15); color: var(--blue-light); }
+  .tag-muted { background: rgba(148, 163, 184, 0.15); color: var(--text-secondary); }
+  .task-desc { color: var(--text-secondary); font-size: 9px; line-height: 1.5; margin: 0; }
+
+  .subtasks-box { background: var(--grafite-base); border-radius: 5px; padding: 7px 9px; margin: 7px 0 7px 22px; }
+  .sub-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .sub-label { color: var(--text-secondary); font-size: 8px; font-weight: 500; letter-spacing: 0.3px; }
+  .sub-progress-row { display: flex; align-items: center; gap: 5px; }
+  .sub-progress { width: 40px; height: 2px; background: var(--grafite-card); border-radius: 1px; overflow: hidden; }
+  .sub-progress-fill { width: 50%; height: 100%; background: var(--teal-light); }
+  .sub-progress-text { color: var(--teal-light); font-size: 8px; font-weight: 700; font-family: 'Space Mono', monospace; }
+  .sub-list { display: flex; flex-direction: column; gap: 4px; }
+  .sub-item { display: flex; align-items: center; gap: 6px; }
+  .sub-cb { width: 9px; height: 9px; border-radius: 2px; border: 1.5px solid var(--grafite-border); }
+  .sub-cb.done { background: var(--teal-primary); border-color: var(--teal-primary); display: flex; align-items: center; justify-content: center; }
+  .sub-text { color: var(--text-primary); font-size: 9px; }
+  .sub-text.done { color: var(--text-secondary); text-decoration: line-through; }
+
+  .task-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-left: 22px; }
+  .foot-label { color: var(--text-tertiary); font-size: 8px; font-weight: 500; letter-spacing: 0.3px; margin-bottom: 3px; }
+  .attachment-chip {
+    display: flex; align-items: center; gap: 5px;
+    background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.25);
+    border-radius: 5px; padding: 4px 6px;
+  }
+  .att-name { color: var(--text-primary); font-size: 9px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .att-size { color: var(--text-tertiary); font-size: 8px; font-family: 'Space Mono', monospace; }
+  .note-box {
+    background: rgba(245, 158, 11, 0.08); border-left: 2px solid var(--warning);
+    padding: 4px 6px; border-radius: 3px;
+  }
+  .note-text { color: var(--text-primary); font-size: 9px; font-style: italic; }
+
+  .task-collapsed { padding: 8px 10px; }
+  .task-collapsed-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  /* === POMODORO MOCKUP === */
+  .pomo-frame {
+    background: #070A0D; min-height: 480px; position: relative; overflow: hidden;
+  }
+  .pomo-blob {
+    position: absolute; border-radius: 50%; filter: blur(50px);
+    pointer-events: none;
+  }
+  .pomo-blob.a { top: -60px; left: -60px; width: 220px; height: 220px; background: var(--teal-primary); opacity: 0.45; animation: drift1 14s ease-in-out infinite; }
+  .pomo-blob.b { bottom: -50px; right: -50px; width: 240px; height: 240px; background: var(--blue-primary); opacity: 0.4; animation: drift2 18s ease-in-out infinite; }
+  .pomo-blob.c { top: 40%; left: 45%; width: 140px; height: 140px; background: var(--teal-light); opacity: 0.25; animation: drift3 11s ease-in-out infinite; }
+  @keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.15); } }
+  @keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-30px,30px) scale(1.2); } }
+  @keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(20px,20px); } }
+
+  .pomo-content {
+    position: relative; z-index: 2; padding: 16px;
+    display: flex; flex-direction: column; min-height: 480px;
+  }
+  .pomo-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 6px; }
+  .pomo-back {
+    background: rgba(26, 31, 38, 0.6); color: var(--text-secondary);
+    border: 1px solid var(--grafite-card); border-radius: 14px; padding: 4px 9px;
+    font-size: 9px; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .pomo-session {
+    color: var(--text-secondary); font-size: 9px; font-family: 'Space Mono', monospace;
+    font-weight: 700; letter-spacing: 0.5px;
+  }
+  .pomo-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  .pomo-chip {
+    background: rgba(13, 148, 136, 0.15); border: 1px solid rgba(13, 148, 136, 0.35);
+    padding: 5px 12px; border-radius: 14px; display: flex; align-items: center; gap: 7px;
+  }
+  .pomo-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); animation: pulse 2.5s ease-in-out infinite; }
+  .pomo-chip-text { color: var(--teal-soft); font-size: 10px; font-weight: 500; }
+
+  .pomo-ring { position: relative; width: 200px; height: 200px; }
+  .pomo-ring-content {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .pomo-time { color: var(--text-primary); font-size: 42px; font-weight: 700; font-family: 'Space Mono', monospace; letter-spacing: 1.5px; line-height: 1; }
+  .pomo-time-label { color: var(--text-secondary); font-size: 8px; letter-spacing: 1.5px; margin-top: 8px; font-weight: 500; }
+
+  .pomo-status { text-align: center; }
+  .pomo-status-main { color: var(--text-primary); font-size: 12px; font-weight: 500; }
+  .pomo-status-sub { color: var(--text-tertiary); font-size: 10px; margin-top: 3px; }
+
+  .pomo-controls { display: flex; gap: 8px; align-items: center; }
+  .pomo-btn-circle {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(26, 31, 38, 0.7); border: 1px solid var(--grafite-border);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .pomo-btn-main {
+    background: var(--text-primary); color: var(--grafite-base);
+    border: none; border-radius: 20px; padding: 9px 20px;
+    font-size: 11px; font-weight: 500; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  .pomo-sounds { padding-top: 12px; }
+  .pomo-sounds-label { color: var(--text-tertiary); text-align: center; font-size: 9px; letter-spacing: 1.5px; margin-bottom: 8px; font-weight: 500; }
+  .pomo-sound-pills { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .pomo-sound {
+    background: rgba(26, 31, 38, 0.6); color: var(--text-secondary);
+    border: 1px solid var(--grafite-card); border-radius: 14px; padding: 5px 10px;
+    font-size: 9px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+  }
+  .pomo-sound.active {
+    background: rgba(13, 148, 136, 0.2); color: var(--teal-light);
+    border-color: rgba(13, 148, 136, 0.5); font-weight: 500;
+  }
+  .pomo-volume { display: flex; align-items: center; gap: 8px; justify-content: center; margin-top: 10px; max-width: 240px; margin-left: auto; margin-right: auto; }
+  .pomo-volume-bar { flex: 1; height: 2px; background: var(--grafite-surface); border-radius: 1px; overflow: hidden; }
+  .pomo-volume-fill { width: 45%; height: 100%; background: var(--teal-light); }
+
+  /* === CALENDAR MOCKUP === */
+  .cal-main { padding: 14px; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+  .cal-left h2 { color: var(--text-primary); font-size: 15px; font-weight: 500; letter-spacing: -0.3px; margin: 0; }
+  .cal-nav { display: flex; align-items: center; gap: 7px; margin-top: 3px; }
+  .cal-nav-btn { background: transparent; border: 1px solid var(--grafite-border); color: var(--text-secondary); border-radius: 4px; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .cal-month { color: var(--text-primary); font-size: 11px; font-weight: 700; font-family: 'Space Mono', monospace; min-width: 80px; }
+  .cal-today-btn { background: rgba(13, 148, 136, 0.15); color: var(--teal-light); border: 1px solid rgba(13, 148, 136, 0.3); border-radius: 4px; padding: 2px 7px; font-size: 10px; font-weight: 500; font-family: inherit; cursor: pointer; }
+
+  .cal-toolbar { display: flex; gap: 7px; align-items: center; }
+  .cal-view { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 6px; padding: 2px; display: flex; }
+  .cal-view-btn { color: var(--text-secondary); font-size: 10px; padding: 3px 8px; }
+  .cal-view-btn.active { background: var(--teal-primary); color: var(--text-primary); border-radius: 4px; font-weight: 500; }
+  .cal-new { background: var(--teal-primary); color: var(--text-primary); border: none; border-radius: 6px; padding: 5px 10px; font-size: 10px; font-weight: 500; font-family: inherit; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+
+  .cal-days-header { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 4px; }
+  .cal-day-name { text-align: center; padding: 4px 0; color: var(--text-secondary); font-size: 8px; letter-spacing: 0.5px; font-weight: 500; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-cell {
+    background: var(--grafite-surface); border: 1px solid var(--grafite-card);
+    border-radius: 4px; padding: 3px 4px; min-height: 46px;
+    display: flex; flex-direction: column;
+  }
+  .cal-cell.muted { background: transparent; border-color: transparent; opacity: 0.35; }
+  .cal-cell.today { background: linear-gradient(135deg, var(--teal-primary) 0%, var(--teal-dark) 100%); border-color: var(--teal-light); }
+  .cal-day-num { color: var(--text-primary); font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700; margin-bottom: 2px; }
+  .cal-day-num.muted { color: var(--text-tertiary); }
+  .cal-dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; margin-right: 2px; }
+  .cal-chip { display: block; padding: 1px 3px; border-radius: 2px; font-size: 7px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 1px; }
+  .cal-chip-blue { background: rgba(59, 130, 246, 0.2); color: #93C5FD; border-left: 2px solid var(--blue-light); }
+  .cal-chip-danger { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border-left: 2px solid var(--danger); }
+  .cal-chip-purple { background: rgba(168, 85, 247, 0.2); color: #D8B4FE; border-left: 2px solid var(--purple); }
+  .cal-chip-pink { background: rgba(236, 72, 153, 0.2); color: #F9A8D4; border-left: 2px solid var(--pink); }
+  .cal-chip-white { background: rgba(255,255,255,0.15); color: var(--text-primary); padding: 1px 4px; }
+  .cal-day-sub { color: var(--text-secondary); font-size: 7px; }
+
+  .cal-legend {
+    margin-top: 10px; padding: 7px; background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card); border-radius: 6px;
+    display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
+  }
+  .legend-label { color: var(--text-tertiary); font-size: 8px; letter-spacing: 0.5px; font-weight: 500; }
+  .legend-item { display: flex; align-items: center; gap: 4px; }
+  .legend-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .legend-name { color: var(--text-primary); font-size: 9px; }
+
+  .cal-today-card {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-primary) 100%);
+    border-radius: 7px; padding: 10px; margin-bottom: 10px;
+  }
+  .tc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .tc-label { color: var(--teal-soft); font-size: 9px; letter-spacing: 1px; font-weight: 500; }
+  .tc-date { color: var(--text-primary); font-size: 9px; font-family: 'Space Mono', monospace; font-weight: 700; }
+  .tc-list { display: flex; flex-direction: column; gap: 5px; }
+  .tc-item { display: flex; align-items: center; gap: 6px; }
+  .tc-time { color: var(--teal-soft); font-size: 8px; font-family: 'Space Mono', monospace; font-weight: 700; min-width: 30px; }
+  .tc-name { color: var(--text-primary); font-size: 10px; }
+
+  .cal-up-card { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 7px; padding: 10px; margin-bottom: 10px; }
+  .cal-up-label { color: var(--text-secondary); font-size: 9px; letter-spacing: 1px; font-weight: 500; margin-bottom: 8px; }
+  .up-list { display: flex; flex-direction: column; gap: 7px; }
+  .up-item { padding: 2px 0 2px 7px; }
+  .up-item.blue { border-left: 2px solid var(--blue-light); }
+  .up-item.danger { border-left: 2px solid var(--danger); }
+  .up-item.purple { border-left: 2px solid var(--purple); }
+  .up-name { color: var(--text-primary); font-size: 10px; font-weight: 500; }
+  .up-meta { display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+  .up-days { font-size: 8px; font-family: 'Space Mono', monospace; font-weight: 700; }
+  .up-days.danger { color: var(--danger); }
+  .up-days.warning { color: var(--warning); }
+  .up-days.muted { color: var(--text-secondary); }
+  .up-date { color: var(--text-tertiary); font-size: 8px; }
+
+  .cal-month-stats { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 7px; padding: 10px; }
+  .cms-label { color: var(--text-secondary); font-size: 9px; letter-spacing: 1px; font-weight: 500; margin-bottom: 8px; }
+  .cms-num { font-size: 15px; font-weight: 700; font-family: 'Space Mono', monospace; margin: 0; }
+  .cms-sub { color: var(--text-secondary); font-size: 9px; margin: 0; }
+
+  /* === PROFILE MOCKUP === */
+  .prof-header {
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(13, 148, 136, 0.08) 0%, transparent 100%);
+    border-bottom: 1px solid var(--grafite-card);
+  }
+  .prof-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .prof-avatar {
+    position: relative; width: 58px; height: 58px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-primary) 0%, var(--teal-primary) 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-primary); font-size: 20px; font-weight: 500;
+    border: 3px solid var(--teal-light); flex-shrink: 0;
+  }
+  .prof-edit-badge {
+    position: absolute; bottom: 0; right: 0; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--grafite-base); border: 2px solid var(--teal-primary);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .prof-info { flex: 1; min-width: 200px; }
+  .prof-name-row { display: flex; align-items: center; gap: 7px; margin-bottom: 2px; flex-wrap: wrap; }
+  .prof-name { color: var(--text-primary); font-size: 16px; font-weight: 500; letter-spacing: -0.3px; }
+  .prof-level-badge {
+    background: rgba(13, 148, 136, 0.15); color: var(--teal-light);
+    font-size: 9px; padding: 1px 6px; border-radius: 8px; font-weight: 500;
+    border: 1px solid rgba(13, 148, 136, 0.3);
+  }
+  .prof-course { color: var(--text-secondary); font-size: 10px; margin-bottom: 8px; }
+  .prof-xp-wrap { max-width: 230px; }
+  .xp-row { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .xp-label { color: var(--text-tertiary); font-size: 8px; font-family: 'Space Mono', monospace; font-weight: 700; }
+  .xp-value { color: var(--teal-light); font-size: 8px; font-family: 'Space Mono', monospace; font-weight: 700; }
+  .xp-bar { height: 3px; background: var(--grafite-card); border-radius: 2px; overflow: hidden; }
+  .xp-fill { width: 84%; height: 100%; background: linear-gradient(90deg, var(--teal-light) 0%, var(--blue-primary) 100%); }
+  .prof-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .prof-btn {
+    background: transparent; border: 1px solid var(--grafite-border); color: var(--text-primary);
+    border-radius: 5px; padding: 5px 9px; font-size: 10px; font-weight: 500; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .prof-btn.danger { color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
+
+  .prof-content { padding: 14px; }
+  .pstat { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 7px; padding: 10px; height: 100%; }
+  .pstat-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .pstat-label { color: var(--text-secondary); font-size: 8px; letter-spacing: 0.5px; font-weight: 500; }
+  .pstat-value { color: var(--text-primary); font-size: 17px; font-weight: 700; font-family: 'Space Mono', monospace; }
+  .pstat-sub { font-size: 8px; margin-top: 2px; }
+
+  .heatmap-card { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 7px; padding: 11px; margin-bottom: 10px; }
+  .hm-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; }
+  .hm-title { color: var(--text-primary); font-size: 11px; font-weight: 500; }
+  .hm-subtitle { color: var(--text-secondary); font-size: 9px; margin-top: 2px; }
+  .hm-legend { display: flex; align-items: center; gap: 4px; }
+  .hm-leg-text { color: var(--text-tertiary); font-size: 8px; }
+  .hm-leg-cell { width: 8px; height: 8px; border-radius: 2px; }
+  .hm-l0 { background: var(--grafite-surface); border: 1px solid var(--grafite-card); }
+  .hm-l1 { background: rgba(13, 148, 136, 0.25); }
+  .hm-l2 { background: rgba(13, 148, 136, 0.5); }
+  .hm-l3 { background: rgba(13, 148, 136, 0.75); }
+  .hm-l4 { background: var(--teal-light); }
+
+  .heatmap-body { display: flex; gap: 3px; }
+  .hm-day-labels { display: flex; flex-direction: column; gap: 2px; margin-right: 4px; }
+  .hm-day-label { color: var(--text-tertiary); font-size: 7px; height: 8px; line-height: 8px; }
+  .hm-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 8px); gap: 2px; }
+  .hm-cell { width: 8px; height: 8px; border-radius: 1px; }
+  .hm-months { display: flex; justify-content: space-around; margin-top: 6px; padding-left: 16px; }
+  .hm-month-label { color: var(--text-tertiary); font-size: 8px; letter-spacing: 0.5px; }
+
+  .ach-card, .chart-card { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 7px; padding: 11px; height: 100%; }
+  .ach-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .ach-title { color: var(--text-primary); font-size: 11px; font-weight: 500; }
+  .ach-count { color: var(--text-secondary); font-size: 9px; font-family: 'Space Mono', monospace; font-weight: 700; }
+  .ach-item { text-align: center; }
+  .ach-badge {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 4px;
+  }
+  .ach-badge.warning { background: rgba(245, 158, 11, 0.15); border: 1.5px solid var(--warning); }
+  .ach-badge.danger { background: rgba(239, 68, 68, 0.15); border: 1.5px solid var(--danger); }
+  .ach-badge.teal { background: rgba(13, 148, 136, 0.15); border: 1.5px solid var(--teal-light); }
+  .ach-badge.blue { background: rgba(37, 99, 235, 0.15); border: 1.5px solid var(--blue-primary); }
+  .ach-badge.locked { background: var(--grafite-card); border: 1.5px dashed var(--grafite-border); }
+  .ach-name { color: var(--text-primary); font-size: 8px; font-weight: 500; }
+  .ach-sub { color: var(--text-tertiary); font-size: 7px; }
+  .ach-item.locked { opacity: 0.4; }
+  .ach-item.locked .ach-name { color: var(--text-secondary); }
+
+  .chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .chart-title { color: var(--text-primary); font-size: 11px; font-weight: 500; }
+  .chart-trend { color: var(--teal-light); font-size: 9px; }
+
+  .disc-card { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 7px; padding: 11px; }
+  .disc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 4px; }
+  .disc-title { color: var(--text-primary); font-size: 11px; font-weight: 500; }
+  .disc-sub { color: var(--text-secondary); font-size: 9px; }
+  .disc-item { background: var(--grafite-base); border-radius: 5px; padding: 8px; border-top: 2px solid; height: 100%; }
+  .disc-item.teal { border-top-color: var(--teal-light); }
+  .disc-item.blue { border-top-color: var(--blue-light); }
+  .disc-item.warning { border-top-color: var(--warning); }
+  .disc-item.purple { border-top-color: var(--purple); }
+  .disc-item.pink { border-top-color: var(--pink); }
+  .disc-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+  .disc-name { color: var(--text-primary); font-size: 9px; font-weight: 500; }
+  .disc-grade { font-size: 12px; font-weight: 700; font-family: 'Space Mono', monospace; }
+  .disc-grade.success { color: var(--success); }
+  .disc-grade.warning { color: var(--warning); }
+  .disc-bar { height: 2px; background: var(--grafite-card); border-radius: 1px; overflow: hidden; }
+  .disc-fill { height: 100%; }
+
+  /* === LOGIN MOCKUP === */
+  .login-wrap { display: grid; grid-template-columns: 1fr 1.1fr; min-height: 480px; }
+  .login-form { padding: 26px 28px; display: flex; flex-direction: column; }
+  .login-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 32px; }
+  .login-logo-sq { width: 24px; height: 24px; border-radius: 6px; background: var(--teal-primary); display: flex; align-items: center; justify-content: center; }
+  .login-logo-name { font-size: 12px; font-weight: 500; }
+  .login-center { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 260px; }
+  .login-title { color: var(--text-primary); font-size: 19px; font-weight: 500; letter-spacing: -0.4px; margin-bottom: 4px; }
+  .login-subtitle { color: var(--text-secondary); font-size: 10px; margin-bottom: 18px; }
+  .login-toggle { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 6px; padding: 2px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 14px; }
+  .login-tab { text-align: center; padding: 5px 0; font-size: 10px; color: var(--text-secondary); }
+  .login-tab.active { background: var(--teal-primary); color: var(--text-primary); font-weight: 500; border-radius: 4px; }
+
+  .login-field { margin-bottom: 10px; }
+  .login-field-label { color: var(--text-secondary); font-size: 8px; font-weight: 500; letter-spacing: 0.3px; display: block; margin-bottom: 4px; }
+  .login-field-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .login-input { background: var(--grafite-surface); border: 1px solid var(--grafite-card); border-radius: 6px; padding: 7px 9px; display: flex; align-items: center; gap: 7px; }
+  .login-input.active { border-color: var(--teal-primary); }
+  .login-input-text { color: var(--text-primary); font-size: 10px; flex: 1; }
+  .login-input-text.mono { font-family: 'Space Mono', monospace; letter-spacing: 2px; font-weight: 700; font-size: 11px; }
+  .login-forgot { color: var(--teal-light); font-size: 9px; }
+
+  .login-remember { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .login-cb { width: 12px; height: 12px; border-radius: 3px; background: var(--teal-primary); display: flex; align-items: center; justify-content: center; }
+  .login-remember-text { color: var(--text-secondary); font-size: 10px; }
+
+  .login-submit {
+    background: var(--teal-primary); color: var(--text-primary);
+    border: none; border-radius: 6px; padding: 9px; font-size: 11px; font-weight: 500; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 12px; width: 100%; cursor: pointer;
+  }
+
+  .login-divider { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+  .login-div-line { flex: 1; height: 1px; background: var(--grafite-card); }
+  .login-div-text { color: var(--text-tertiary); font-size: 8px; letter-spacing: 1px; font-weight: 500; }
+
+  .login-socials { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 16px; }
+  .login-social-btn {
+    background: var(--grafite-surface); color: var(--text-primary);
+    border: 1px solid var(--grafite-card); border-radius: 6px; padding: 6px;
+    font-size: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-family: inherit; cursor: pointer;
+  }
+
+  .login-bottom { text-align: center; color: var(--text-secondary); font-size: 10px; margin: 0; }
+  .login-bottom-link { color: var(--teal-light); font-weight: 500; }
+
+  .login-footer { display: flex; justify-content: space-between; margin-top: 22px; }
+  .login-footer-text { color: var(--text-tertiary); font-size: 8px; }
+
+  .login-hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--grafite-base) 0%, var(--teal-dark) 60%, var(--teal-primary) 100%);
+    overflow: hidden;
+  }
+  .login-hero-blob {
+    position: absolute; border-radius: 50%; filter: blur(50px); pointer-events: none;
+  }
+  .login-hero-blob.a { top: -50px; right: -50px; width: 200px; height: 200px; background: var(--teal-light); opacity: 0.6; animation: drift1 16s ease-in-out infinite; }
+  .login-hero-blob.b { bottom: -60px; left: -30px; width: 230px; height: 230px; background: var(--blue-primary); opacity: 0.5; animation: drift2 20s ease-in-out infinite; }
+  .login-hero-grid {
+    position: absolute; inset: 0; opacity: 0.06; pointer-events: none;
+    background-image: linear-gradient(var(--text-primary) 0.5px, transparent 0.5px), linear-gradient(90deg, var(--text-primary) 0.5px, transparent 0.5px);
+    background-size: 30px 30px;
+  }
+
+  .login-hero-content {
+    position: relative; z-index: 2; padding: 28px 24px;
+    display: flex; flex-direction: column; justify-content: space-between; height: 100%; min-height: 480px;
+  }
+  .login-hero-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    padding: 3px 9px; border-radius: 11px; backdrop-filter: blur(10px);
+    margin-bottom: 14px; width: fit-content;
+  }
+  .login-hero-badge-text { color: var(--teal-soft); font-size: 9px; font-weight: 500; letter-spacing: 0.3px; }
+
+  .login-hero-h { color: var(--text-primary); font-size: 20px; font-weight: 500; letter-spacing: -0.5px; line-height: 1.15; margin-bottom: 10px; }
+  .login-hero-h .accent { color: var(--teal-soft); }
+  .login-hero-desc { color: rgba(255,255,255,0.65); font-size: 11px; line-height: 1.6; max-width: 280px; }
+
+  .login-floating-mockup {
+    background: rgba(15, 20, 25, 0.75); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px;
+    max-width: 240px; margin: 14px auto;
+  }
+  .lfm-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  .lfm-status { display: flex; align-items: center; gap: 5px; }
+  .lfm-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal-light); }
+  .lfm-status-text { color: var(--teal-soft); font-size: 7px; font-weight: 500; letter-spacing: 0.5px; }
+  .lfm-session { color: var(--text-primary); font-size: 7px; font-weight: 700; font-family: 'Space Mono', monospace; }
+  .lfm-center { text-align: center; padding: 8px 0 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .lfm-time { color: var(--text-primary); font-size: 26px; font-weight: 700; font-family: 'Space Mono', monospace; letter-spacing: 1px; line-height: 1; }
+  .lfm-sub { color: rgba(255,255,255,0.5); font-size: 8px; margin-top: 4px; }
+  .lfm-stat-num { color: var(--teal-light); font-size: 11px; font-weight: 700; font-family: 'Space Mono', monospace; margin: 0; }
+  .lfm-stat-label { color: rgba(255,255,255,0.45); font-size: 7px; margin: 0; }
+
+  .lf-item {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px 9px; border-radius: 7px; margin-bottom: 6px;
+  }
+  .lf-icon {
+    width: 22px; height: 22px; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .lf-icon.teal { background: rgba(13, 148, 136, 0.3); }
+  .lf-icon.blue { background: rgba(37, 99, 235, 0.3); }
+  .lf-icon.warning { background: rgba(245, 158, 11, 0.3); }
+  .lf-title { color: var(--text-primary); font-size: 9px; font-weight: 500; }
+  .lf-desc { color: rgba(255,255,255,0.5); font-size: 8px; margin-top: 1px; }
+
+  /* === FIGMA & PRINCIPLES === */
+  .figma-step, .principle {
+    background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card);
+    border-radius: 14px;
+    padding: clamp(20px, 3vw, 36px);
+    position: relative;
+    height: 100%;
+  }
+  .figma-step-num {
+    position: absolute; top: 24px; right: 24px;
+    font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700;
+    color: var(--teal-light);
+  }
+  .figma-step-time {
+    display: inline-block; background: rgba(13, 148, 136, 0.15);
+    color: var(--teal-light); font-size: 11px; font-family: 'Space Mono', monospace;
+    padding: 4px 10px; border-radius: 10px; font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .figma-step-title, .principle-title { font-size: 20px; font-weight: 500; letter-spacing: -0.3px; margin-bottom: 12px; }
+  .figma-step-desc, .principle-desc { color: var(--text-secondary); font-size: 14px; line-height: 1.6; font-weight: 300; margin-bottom: 16px; }
+  .figma-step-list { list-style: none; padding: 0; margin: 0; }
+  .figma-step-list li {
+    color: var(--text-secondary); font-size: 13px; line-height: 1.7; font-weight: 300;
+    padding-left: 20px; position: relative;
+  }
+  .figma-step-list li::before {
+    content: "→"; position: absolute; left: 0; color: var(--teal-light); font-weight: 700;
+  }
+  .principle-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(13, 148, 136, 0.15);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  /* === FOOTER === */
+  footer {
+    border-top: 1px solid var(--grafite-card);
+    padding: 64px 0 32px;
+  }
+  .footer-brand-desc { color: var(--text-secondary); font-size: 13px; line-height: 1.7; margin-top: 16px; font-weight: 300; }
+  .footer-col h4 { font-size: 11px; letter-spacing: 1px; color: var(--text-tertiary); margin-bottom: 16px; font-weight: 500; text-transform: uppercase; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; padding: 0; margin: 0; }
+  .footer-col a { color: var(--text-primary); text-decoration: none; font-size: 13px; }
+  .footer-col a:hover { color: var(--teal-light); }
+  .footer-bottom {
+    border-top: 1px solid var(--grafite-card); padding-top: 24px; margin-top: 40px;
+    display: flex; justify-content: space-between; font-size: 11px; color: var(--text-tertiary);
+    flex-wrap: wrap; gap: 8px;
+  }
+
+  /* === RESPONSIVE ADJUSTMENTS === */
+
+  /* Tablet e abaixo */
+  @media (max-width: 991.98px) {
+    .hero { padding: 120px 0 60px; }
+    .pomo-ring { width: 180px; height: 180px; }
+    .pomo-time { font-size: 38px; }
+    .login-wrap { grid-template-columns: 1fr; }
+    .login-form { padding: 24px; }
+    .login-hero-content { padding: 24px; }
+    .login-center { max-width: 100%; }
+    .tasks-grid { grid-template-columns: 140px 1fr; }
+  }
+
+  /* Mobile */
+  @media (max-width: 767.98px) {
+    .hero { padding: 100px 0 48px; min-height: auto; }
+    .hero-stat { padding-left: 12px; }
+    .hero-stat-num { font-size: 28px; }
+    .hero-stat-label { font-size: 9px; }
+    .hero-bg-blob { opacity: 0.2; }
+    section.block { padding: 60px 0; }
+    .section-title { font-size: 32px; letter-spacing: -1px; }
+    .panel-custom { padding: 20px; }
+
+    /* Mockups em mobile */
+    .mockup-frame { font-size: 10px; }
+    .m-nav { padding: 8px 10px; gap: 6px; }
+    .m-nav-links { gap: 8px; }
+    .m-nav-link { font-size: 9px; }
+    .dash-main, .tasks-main, .cal-main, .prof-content { padding: 12px; }
+    .dash-hero h2 { font-size: 15px; }
+
+    .tasks-grid { grid-template-columns: 110px 1fr; }
+    .tasks-sidebar { padding: 10px 7px; }
+    .sb-name { font-size: 9px; }
+    .tasks-main { padding: 12px; }
+
+    .pomo-ring { width: 150px; height: 150px; }
+    .pomo-time { font-size: 30px; }
+    .pomo-btn-main { padding: 8px 16px; font-size: 10px; }
+    .pomo-sound { padding: 4px 8px; font-size: 8px; }
+
+    .cal-cell { min-height: 38px; padding: 2px 3px; }
+    .cal-day-num { font-size: 8px; }
+    .cal-chip { font-size: 6px; }
+
+    .prof-avatar { width: 50px; height: 50px; font-size: 17px; }
+    .prof-name { font-size: 14px; }
+
+    .footer-brand-desc { margin-bottom: 24px; }
+
+    /* Color swatches smaller */
+    .swatch { height: 48px; font-size: 8px; padding: 6px; }
+  }
+
+  /* Small phones */
+  @media (max-width: 575.98px) {
+    .hero h1 { font-size: 36px; letter-spacing: -1px; }
+    .hero-description { font-size: 14px; }
+    .navbar-brand .brand-logo-sq { width: 32px; height: 32px; }
+    .navbar-brand span { font-size: 16px; }
+    .screen-title { font-size: 24px; }
+    .section-title { font-size: 28px; }
+
+    /* Simplify task mockup */
+    .tasks-grid { grid-template-columns: 1fr; }
+    .tasks-sidebar { display: none; }
+
+    /* Calendar mockup fits smaller */
+    .cal-cell { min-height: 32px; }
+    .cal-chip { display: none; }
+    .cal-day-sub { display: none; }
+
+    /* Profile */
+    .pstat-value { font-size: 14px; }
+
+    .navbar-custom { padding: 12px 0; }
+  }
+
+  /* Large displays (1920x1080) */
+  @media (min-width: 1400px) {
+    .container-xxl { max-width: 1680px; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+  <div class="container-xxl px-3 px-md-5">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <div class="brand-logo-sq">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <span class="fw-medium" style="letter-spacing:-0.3px;">FOCUS</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false">
+      <i class="bi bi-list text-light fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#identity">Identidade</a></li>
+        <li class="nav-item"><a class="nav-link" href="#screens">Telas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#principles">Princípios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">Sobre</a></li>
+      </ul>
+      <button class="btn btn-teal rounded-3 px-3 py-2 d-none d-lg-inline-block" style="font-size:13px;">Login / Sign Up</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-bg-blob a"></div>
+  <div class="hero-bg-blob b"></div>
+
+  <div class="container-xxl px-3 px-md-5 hero-content">
+    <div class="row">
+      <div class="col-12 col-xl-10">
+        <div class="hero-eyebrow">
+          <div class="pulse-dot"></div>
+          <span>PROJETO · CIÊNCIA DA COMPUTAÇÃO · 1º SEMESTRE</span>
+        </div>
+
+        <h1 class="fw-medium">
+          Estude com foco.<br>
+          <span class="accent">Evolua com propósito.</span>
+        </h1>
+
+        <p class="hero-description">
+          FOCUS é um aplicativo web de produtividade acadêmica que unifica tarefas, cronômetro Pomodoro, agenda e estatísticas de estudo em uma interface escura, elegante e focada.
+        </p>
+
+        <div class="row g-3 g-md-4">
+          <div class="col-6 col-md-3">
+            <div class="hero-stat">
+              <div class="hero-stat-num">6</div>
+              <div class="hero-stat-label">TELAS PROJETADAS</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="hero-stat">
+              <div class="hero-stat-num">22</div>
+              <div class="hero-stat-label">CORES NO SISTEMA</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="hero-stat">
+              <div class="hero-stat-num">2</div>
+              <div class="hero-stat-label">FONTES TIPOGRÁFICAS</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="hero-stat">
+              <div class="hero-stat-num">10+</div>
+              <div class="hero-stat-label">COMPONENTES BASE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND IDENTITY -->
+<section id="identity" class="block">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row mb-5">
+      <div class="col-12 col-xl-8">
+        <div class="section-num">01 / IDENTIDADE VISUAL</div>
+        <h2 class="section-title fw-medium">Uma paleta clean para foco profundo.</h2>
+        <p class="section-subtitle">
+          A identidade do FOCUS combina tons escuros de grafite com acentos vibrantes de verde-água e azul royal. Essa combinação cria hierarquia visual clara enquanto reduz fadiga ocular em longas sessões de estudo.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <div class="panel-custom h-100">
+          <div class="panel-label">PALETA CROMÁTICA</div>
+
+          <!-- Grafite -->
+          <div class="row align-items-center g-3 mb-4">
+            <div class="col-12 col-md-3">
+              <div class="ramp-name">Grafite</div>
+              <div class="ramp-sub">Base e superfícies</div>
+            </div>
+            <div class="col-12 col-md-9">
+              <div class="row g-2">
+                <div class="col-3"><div class="swatch" style="background: #0F1419; color: #F8FAFC;">#0F1419</div></div>
+                <div class="col-3"><div class="swatch" style="background: #1A1F26; color: #F8FAFC;">#1A1F26</div></div>
+                <div class="col-3"><div class="swatch" style="background: #242B33; color: #F8FAFC;">#242B33</div></div>
+                <div class="col-3"><div class="swatch" style="background: #3A4450; color: #F8FAFC;">#3A4450</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verde-agua -->
+          <div class="row align-items-center g-3 mb-4">
+            <div class="col-12 col-md-3">
+              <div class="ramp-name">Verde-água</div>
+              <div class="ramp-sub">Ação principal</div>
+            </div>
+            <div class="col-12 col-md-9">
+              <div class="row g-2">
+                <div class="col-3"><div class="swatch" style="background: #134E4A; color: #A7F3D0;">#134E4A</div></div>
+                <div class="col-3"><div class="swatch" style="background: #0D9488; color: #A7F3D0;">#0D9488</div></div>
+                <div class="col-3"><div class="swatch" style="background: #14B8A6; color: #134E4A;">#14B8A6</div></div>
+                <div class="col-3"><div class="swatch" style="background: #A7F3D0; color: #134E4A;">#A7F3D0</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Azul royal -->
+          <div class="row align-items-center g-3 mb-4">
+            <div class="col-12 col-md-3">
+              <div class="ramp-name">Azul royal</div>
+              <div class="ramp-sub">Informação</div>
+            </div>
+            <div class="col-12 col-md-9">
+              <div class="row g-2">
+                <div class="col-3"><div class="swatch" style="background: #1E40AF; color: #BFDBFE;">#1E40AF</div></div>
+                <div class="col-3"><div class="swatch" style="background: #2563EB; color: #BFDBFE;">#2563EB</div></div>
+                <div class="col-3"><div class="swatch" style="background: #3B82F6; color: #BFDBFE;">#3B82F6</div></div>
+                <div class="col-3"><div class="swatch" style="background: #93C5FD; color: #1E3A8A;">#93C5FD</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Semânticos -->
+          <div class="row align-items-center g-3">
+            <div class="col-12 col-md-3">
+              <div class="ramp-name">Semânticos</div>
+              <div class="ramp-sub">Estados do sistema</div>
+            </div>
+            <div class="col-12 col-md-9">
+              <div class="row g-2">
+                <div class="col-3"><div class="swatch" style="background: #22C55E; color: #052E16;">#22C55E</div></div>
+                <div class="col-3"><div class="swatch" style="background: #F59E0B; color: #451A03;">#F59E0B</div></div>
+                <div class="col-3"><div class="swatch" style="background: #EF4444; color: #450A0A;">#EF4444</div></div>
+                <div class="col-3"><div class="swatch" style="background: #A855F7; color: #2E1065;">#A855F7</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="panel-custom h-100">
+          <div class="panel-label">SISTEMA TIPOGRÁFICO</div>
+
+          <div class="typo-sample">
+            <div class="typo-title-space-g">Space Grotesk</div>
+            <p class="typo-info">Títulos, textos e interface · Google Fonts · pesos 400 e 500</p>
+          </div>
+
+          <div class="typo-sample">
+            <div class="typo-title-space-m">24:59</div>
+            <p class="typo-info">Space Mono · Números, timers, estatísticas · pesos 400 e 700</p>
+          </div>
+
+          <div class="typo-sample">
+            <p style="font-size: 14px; line-height: 1.5; color: var(--text-secondary); margin-bottom: 8px;">
+              Ambas as fontes pertencem à mesma família tipográfica (Space), garantindo coesão visual entre elementos textuais e numéricos da interface.
+            </p>
+            <p class="mono" style="font-size: 10px; color: var(--teal-light); letter-spacing: 1px;">
+              SPACE GROTESK · SPACE MONO
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS INTRO -->
+<section id="screens" class="block screen-section">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row">
+      <div class="col-12 col-xl-8">
+        <div class="section-num">02 / AS 6 TELAS</div>
+        <h2 class="section-title fw-medium">Da autenticação ao acompanhamento completo.</h2>
+        <p class="section-subtitle">
+          Cada tela foi projetada com um objetivo específico, mantendo consistência visual total através do design system. Todos os componentes, cores e tipografia se repetem entre as telas, criando uma experiência coesa.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 6 - LOGIN -->
+<section class="block screen-section">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row g-5 align-items-start flex-lg-row-reverse">
+      <div class="col-12 col-lg-5">
+        <div class="screen-tag">TELA 01 / LOGIN</div>
+        <h3 class="screen-title fw-medium">A porta de entrada do aplicativo.</h3>
+        <p class="screen-desc">
+          Layout split-screen com formulário limpo à esquerda e painel ilustrativo com prova social, mockup flutuante e feature chips à direita. Login com Google e GitHub — padrões modernos de autenticação.
+        </p>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-shield-check" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Validação visual em tempo real</h4>
+            <p>Borda teal e check verde indicam campos preenchidos corretamente</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-circle-half" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Glassmorphism moderno</h4>
+            <p>Backdrop-filter blur no mockup flutuante — técnica iOS 16+ e Windows 11</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-people" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Prova social integrada</h4>
+            <p>"+2.400 estudantes focados agora" com bolinha pulsante ao vivo</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="screen-mockup">
+          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
+          <div class="mockup-frame">
+            <div class="login-wrap">
+
+              <div class="login-form">
+                <div class="login-logo">
+                  <div class="login-logo-sq"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+                  <span class="login-logo-name">FOCUS</span>
+                </div>
+
+                <div class="login-center">
+                  <div class="login-title">Bem-vindo de volta</div>
+                  <div class="login-subtitle">Continue de onde parou nos seus estudos</div>
+
+                  <div class="login-toggle">
+                    <span class="login-tab active">Entrar</span>
+                    <span class="login-tab">Cadastrar</span>
+                  </div>
+
+                  <div class="login-field">
+                    <label class="login-field-label">E-MAIL INSTITUCIONAL</label>
+                    <div class="login-input active">
+                      <i class="bi bi-envelope" style="color:#14B8A6; font-size:10px;"></i>
+                      <span class="login-input-text">pedro.sigismundo@universidade.edu</span>
+                      <i class="bi bi-check2" style="color:#14B8A6; font-size:11px;"></i>
+                    </div>
+                  </div>
+
+                  <div class="login-field">
+                    <div class="login-field-row">
+                      <label class="login-field-label">SENHA</label>
+                      <span class="login-forgot">Esqueceu?</span>
+                    </div>
+                    <div class="login-input">
+                      <i class="bi bi-lock" style="color:#94A3B8; font-size:10px;"></i>
+                      <span class="login-input-text mono">••••••••••</span>
+                      <i class="bi bi-eye" style="color:#94A3B8; font-size:10px;"></i>
+                    </div>
+                  </div>
+
+                  <div class="login-remember">
+                    <div class="login-cb"><i class="bi bi-check" style="color:#F8FAFC; font-size:8px;"></i></div>
+                    <span class="login-remember-text">Manter conectado neste dispositivo</span>
+                  </div>
+
+                  <button class="login-submit">
+                    Entrar
+                    <i class="bi bi-arrow-right"></i>
+                  </button>
+
+                  <div class="login-divider">
+                    <div class="login-div-line"></div>
+                    <span class="login-div-text">OU CONTINUE COM</span>
+                    <div class="login-div-line"></div>
+                  </div>
+
+                  <div class="login-socials">
+                    <button class="login-social-btn">
+                      <i class="bi bi-google" style="color:#4285F4;"></i>Google
+                    </button>
+                    <button class="login-social-btn">
+                      <i class="bi bi-github"></i>GitHub
+                    </button>
+                  </div>
+
+                  <p class="login-bottom">
+                    Novo no FOCUS? <span class="login-bottom-link">Criar conta grátis</span>
+                  </p>
+                </div>
+
+                <div class="login-footer">
+                  <span class="login-footer-text mono">v1.0.0</span>
+                  <span class="login-footer-text">© 2026 FOCUS</span>
+                </div>
+              </div>
+
+              <div class="login-hero">
+                <div class="login-hero-grid"></div>
+                <div class="login-hero-blob a"></div>
+                <div class="login-hero-blob b"></div>
+
+                <div class="login-hero-content">
+                  <div>
+                    <div class="login-hero-badge">
+                      <div class="pomo-chip-dot"></div>
+                      <span class="login-hero-badge-text">+2.400 estudantes focados agora</span>
+                    </div>
+                    <div class="login-hero-h">Estude com foco.<br><span class="accent">Evolua com propósito.</span></div>
+                    <div class="login-hero-desc">Organize disciplinas, controle prazos e construa hábitos de estudo consistentes em um só lugar.</div>
+                  </div>
+
+                  <div class="login-floating-mockup">
+                    <div class="lfm-top">
+                      <div class="lfm-status">
+                        <div class="lfm-dot pomo-chip-dot"></div>
+                        <span class="lfm-status-text">EM FOCO</span>
+                      </div>
+                      <span class="lfm-session">SESSÃO 3/4</span>
+                    </div>
+                    <div class="lfm-center">
+                      <div class="lfm-time">13:45</div>
+                      <div class="lfm-sub">Algoritmos · 45% concluído</div>
+                    </div>
+                    <div class="row g-2 mt-2">
+                      <div class="col-4 text-center"><p class="lfm-stat-num">7</p><p class="lfm-stat-label">dias streak</p></div>
+                      <div class="col-4 text-center"><p class="lfm-stat-num">8.4</p><p class="lfm-stat-label">média</p></div>
+                      <div class="col-4 text-center"><p class="lfm-stat-num">247</p><p class="lfm-stat-label">pomos</p></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="lf-item">
+                      <div class="lf-icon teal"><i class="bi bi-check2" style="color:#14B8A6; font-size:11px;"></i></div>
+                      <div>
+                        <div class="lf-title">Tarefas com subtarefas</div>
+                        <div class="lf-desc">Controle total do que fazer</div>
+                      </div>
+                    </div>
+                    <div class="lf-item">
+                      <div class="lf-icon blue"><i class="bi bi-clock" style="color:#3B82F6; font-size:11px;"></i></div>
+                      <div>
+                        <div class="lf-title">Pomodoro imersivo</div>
+                        <div class="lf-desc">Som ambiente e zero distração</div>
+                      </div>
+                    </div>
+                    <div class="lf-item">
+                      <div class="lf-icon warning"><i class="bi bi-fire" style="color:#F59E0B; font-size:11px;"></i></div>
+                      <div>
+                        <div class="lf-title">Gamificação</div>
+                        <div class="lf-desc">Streaks, níveis e conquistas</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 1 - DASHBOARD -->
+<section class="block" style="padding-top: 0;">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row g-5 align-items-start">
+      <div class="col-12 col-lg-5">
+        <div class="screen-tag">TELA 02 / DASHBOARD</div>
+        <h3 class="screen-title fw-medium">Painel diário centralizado.</h3>
+        <p class="screen-desc">
+          A porta de entrada do aplicativo apresenta todas as informações críticas do dia em um só lugar. Saudação personalizada, progresso de estudo, matérias em andamento, tarefas pendentes e o cartão de destaque do Pomodoro.
+        </p>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-fire" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Streak de dias consecutivos</h4>
+            <p>Gamificação visual com ícone de chama para incentivar hábitos diários</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-clock" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Pomodoro em destaque</h4>
+            <p>Cartão com gradiente teal e timer em Space Mono para acesso rápido</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-graph-up" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Barra de progresso diária</h4>
+            <p>Meta de horas estudadas com feedback visual imediato</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="screen-mockup">
+          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
+          <div class="mockup-frame">
+            <div class="m-nav">
+              <div class="m-brand">
+                <div class="m-logo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <span class="m-brand-text">FOCUS</span>
+              </div>
+              <div class="m-nav-links d-none d-sm-flex">
+                <span class="m-nav-link active">Início</span>
+                <span class="m-nav-link">Tarefas</span>
+                <span class="m-nav-link">Pomodoro</span>
+                <span class="m-nav-link">Perfil</span>
+              </div>
+              <div class="m-nav-right">
+                <div class="m-streak"><i class="bi bi-fire" style="color:#F59E0B; font-size:9px;"></i><span class="m-streak-num">7</span></div>
+                <div class="m-avatar">LS</div>
+              </div>
+            </div>
+
+            <div class="dash-main">
+              <div class="dash-hero">
+                <h2>Olá, Pedro</h2>
+                <p>Você já estudou 2h30 das 4h de hoje · continue assim</p>
+                <div class="dash-progress-row">
+                  <div class="dash-progress-bar"><div class="dash-progress-fill"></div></div>
+                  <span class="dash-progress-num">62%</span>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-2">
+                <div class="col-12 col-sm-6">
+                  <div class="dash-card">
+                    <div class="dash-card-head">
+                      <span class="dash-card-title">Matérias do dia</span>
+                      <i class="bi bi-chevron-right" style="color:#94A3B8; font-size:10px;"></i>
+                    </div>
+                    <div class="dash-subj-list">
+                      <div class="dash-subj">
+                        <div class="dash-subj-icon teal"><i class="bi bi-code-slash" style="color:#14B8A6; font-size:10px;"></i></div>
+                        <span class="dash-subj-name">Algoritmos</span>
+                      </div>
+                      <div class="dash-subj">
+                        <div class="dash-subj-icon blue"><i class="bi bi-database" style="color:#3B82F6; font-size:10px;"></i></div>
+                        <span class="dash-subj-name">Banco de Dados</span>
+                      </div>
+                      <div class="dash-subj">
+                        <div class="dash-subj-icon warning"><i class="bi bi-grid-3x3" style="color:#F59E0B; font-size:10px;"></i></div>
+                        <span class="dash-subj-name">Matemática Discreta</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="dash-pomo">
+                    <div class="dash-card-head">
+                      <span class="dash-pomo-label">POMODORO</span>
+                      <i class="bi bi-clock" style="color:#A7F3D0; font-size:10px;"></i>
+                    </div>
+                    <div class="dash-pomo-time">24:59</div>
+                    <div class="dash-pomo-sub">Próxima sessão · Algoritmos</div>
+                    <button class="dash-pomo-btn"><i class="bi bi-play-fill"></i>Começar estudo</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-2">
+                <div class="col-12 col-md-7">
+                  <div class="dash-card">
+                    <div class="dash-card-head">
+                      <span class="dash-card-title">Tarefas pendentes</span>
+                      <span class="dash-badge">3 pendentes</span>
+                    </div>
+                    <div class="dash-task-list">
+                      <div class="dash-task"><div class="dash-cb teal"></div><span class="dash-task-text">Relatório de ordenação</span><span class="dash-task-deadline danger">Hoje</span></div>
+                      <div class="dash-task"><div class="dash-cb"></div><span class="dash-task-text">Exercícios capítulo 5 · BD</span><span class="dash-task-deadline warning">Amanhã</span></div>
+                      <div class="dash-task"><div class="dash-cb"></div><span class="dash-task-text">Leitura sobre ACID</span><span class="dash-task-deadline muted">Sex</span></div>
+                      <div class="dash-task done"><div class="dash-cb done"><i class="bi bi-check" style="color:#F8FAFC; font-size:8px;"></i></div><span class="dash-task-text done">Fichamento AED</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-5">
+                  <div class="dash-card">
+                    <div class="dash-card-head">
+                      <span class="dash-card-title">Horário de hoje</span>
+                      <i class="bi bi-calendar-event" style="color:#94A3B8; font-size:10px;"></i>
+                    </div>
+                    <div class="dash-schedule">
+                      <div class="dash-sch-item">
+                        <span class="dash-sch-time">08:00</span>
+                        <div class="dash-sch-content teal">
+                          <div class="dash-sch-name">Algoritmos</div>
+                          <div class="dash-sch-room">Sala 203</div>
+                        </div>
+                      </div>
+                      <div class="dash-sch-item">
+                        <span class="dash-sch-time">14:00</span>
+                        <div class="dash-sch-content blue">
+                          <div class="dash-sch-name">Banco de Dados</div>
+                          <div class="dash-sch-room">Lab 12</div>
+                        </div>
+                      </div>
+                      <div class="dash-sch-item">
+                        <span class="dash-sch-time">19:00</span>
+                        <div class="dash-sch-content warning">
+                          <div class="dash-sch-name">Mat. Discreta</div>
+                          <div class="dash-sch-room">Sala 108</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-4">
+                  <div class="dash-stat">
+                    <div class="dash-stat-label">PRÓXIMA ENTREGA</div>
+                    <div class="dash-stat-value">Relatório BD</div>
+                    <div class="dash-stat-sub danger">em 2 dias</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="dash-stat">
+                    <div class="dash-stat-label">SESSÕES HOJE</div>
+                    <div class="dash-stat-value">3 pomodoros</div>
+                    <div class="dash-stat-sub teal">+1 vs ontem</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="dash-stat">
+                    <div class="dash-stat-label">MÉDIA GERAL</div>
+                    <div class="dash-stat-value mono">8.4</div>
+                    <div class="dash-stat-sub teal">↑ acima da meta</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end gap-2 flex-wrap">
+                <button class="dash-btn-sec">Ver todas as tarefas</button>
+                <button class="dash-btn-pri"><i class="bi bi-play-fill"></i>Iniciar Pomodoro</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 2 - TASKS -->
+<section class="block screen-section">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row g-5 align-items-start flex-lg-row-reverse">
+      <div class="col-12 col-lg-5">
+        <div class="screen-tag">TELA 03 / TAREFAS E DISCIPLINAS</div>
+        <h3 class="screen-title fw-medium">Organização hierárquica completa.</h3>
+        <p class="screen-desc">
+          Layout sidebar + detalhes permite navegar entre disciplinas à esquerda e gerenciar tarefas em profundidade à direita. Cada tarefa suporta subtarefas, anexos, prioridade, prazo e notas rápidas.
+        </p>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-list-ul" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Sidebar com progresso por disciplina</h4>
+            <p>Cada matéria tem seu ponto colorido único e indicador de tarefas pendentes</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-check2-square" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Subtarefas aninhadas</h4>
+            <p>Quebre trabalhos grandes em passos menores com barra de progresso</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-paperclip" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Anexos e notas rápidas</h4>
+            <p>Adicione PDFs, slides e lembretes diretamente na tarefa</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="screen-mockup">
+          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
+          <div class="mockup-frame">
+            <div class="m-nav">
+              <div class="m-brand"><div class="m-logo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><span class="m-brand-text">FOCUS</span></div>
+              <div class="m-nav-links d-none d-sm-flex">
+                <span class="m-nav-link">Início</span>
+                <span class="m-nav-link active">Tarefas</span>
+                <span class="m-nav-link">Pomodoro</span>
+                <span class="m-nav-link">Perfil</span>
+              </div>
+              <div class="m-nav-right">
+                <div class="m-streak"><i class="bi bi-fire" style="color:#F59E0B; font-size:9px;"></i><span class="m-streak-num">7</span></div>
+                <div class="m-avatar">LS</div>
+              </div>
+            </div>
+
+            <div class="tasks-grid">
+              <div class="tasks-sidebar">
+                <div class="sb-head">
+                  <span class="sb-title">Disciplinas</span>
+                  <span class="sb-count">5</span>
+                </div>
+                <div class="sb-search">
+                  <i class="bi bi-search" style="font-size:9px;"></i>
+                  <span>Buscar...</span>
+                </div>
+                <div class="sb-list">
+                  <div class="sb-item-sel">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <div class="sb-item-left"><div class="sb-dot" style="background: #14B8A6;"></div><span class="sb-name sb-name-sel">Algoritmos</span></div>
+                      <span class="sb-badge-danger">3</span>
+                    </div>
+                    <div class="sb-progress"><div class="sb-progress-fill"></div></div>
+                    <div class="sb-progress-text">60%</div>
+                  </div>
+                  <div class="sb-item"><div class="sb-item-left"><div class="sb-dot" style="background: #3B82F6;"></div><span class="sb-name">Banco Dados</span></div><span class="sb-badge-muted">2</span></div>
+                  <div class="sb-item"><div class="sb-item-left"><div class="sb-dot" style="background: #F59E0B;"></div><span class="sb-name">Discreta</span></div><span class="sb-badge-muted">1</span></div>
+                  <div class="sb-item"><div class="sb-item-left"><div class="sb-dot" style="background: #A855F7;"></div><span class="sb-name">Eng. Soft.</span></div><span class="sb-badge-muted">4</span></div>
+                  <div class="sb-item"><div class="sb-item-left"><div class="sb-dot" style="background: #EC4899;"></div><span class="sb-name">Inglês</span></div><span class="sb-badge-muted">0</span></div>
+                </div>
+              </div>
+
+              <div class="tasks-main">
+                <div class="tm-head">
+                  <div class="tm-icon"><i class="bi bi-code-slash" style="color:#14B8A6; font-size:13px;"></i></div>
+                  <div>
+                    <div class="tm-title">Algoritmos</div>
+                    <div class="tm-subtitle">1º semestre · Prof. Sigismundo</div>
+                  </div>
+                  <button class="tm-cta"><i class="bi bi-plus"></i>Nova</button>
+                </div>
+
+                <div class="tm-tabs">
+                  <span class="tm-tab active">Tarefas · 5</span>
+                  <span class="tm-tab">Notas</span>
+                  <span class="tm-tab">Materiais</span>
+                </div>
+
+                <div class="tm-filters">
+                  <span class="tm-pill active">Todas</span>
+                  <span class="tm-pill">Pendentes · 3</span>
+                  <span class="tm-pill">Concluídas · 2</span>
+                  <span class="tm-pill danger">Atrasadas · 0</span>
+                </div>
+
+                <div class="task-card expanded">
+                  <div class="task-head">
+                    <div class="task-cb"></div>
+                    <div class="task-body">
+                      <div class="task-row1">
+                        <span class="task-title">Relatório de ordenação</span>
+                        <div class="task-tags">
+                          <span class="task-tag tag-danger">Alta</span>
+                          <span class="task-tag tag-warning">Em 2 dias</span>
+                        </div>
+                      </div>
+                      <p class="task-desc">Implementar e comparar bubble, merge e quicksort. Análise de complexidade em PDF.</p>
+                    </div>
+                  </div>
+
+                  <div class="subtasks-box">
+                    <div class="sub-head">
+                      <span class="sub-label">SUBTAREFAS</span>
+                      <div class="sub-progress-row">
+                        <div class="sub-progress"><div class="sub-progress-fill"></div></div>
+                        <span class="sub-progress-text">2/4</span>
+                      </div>
+                    </div>
+                    <div class="sub-list">
+                      <div class="sub-item"><div class="sub-cb done"><i class="bi bi-check" style="color:#F8FAFC; font-size:7px;"></i></div><span class="sub-text done">Implementar bubble sort</span></div>
+                      <div class="sub-item"><div class="sub-cb done"><i class="bi bi-check" style="color:#F8FAFC; font-size:7px;"></i></div><span class="sub-text done">Análise Big O</span></div>
+                      <div class="sub-item"><div class="sub-cb"></div><span class="sub-text">Gráficos comparativos</span></div>
+                      <div class="sub-item"><div class="sub-cb"></div><span class="sub-text">Conclusões</span></div>
+                    </div>
+                  </div>
+
+                  <div class="task-foot">
+                    <div>
+                      <div class="foot-label">ANEXOS</div>
+                      <div class="attachment-chip">
+                        <i class="bi bi-file-earmark-pdf" style="color:#3B82F6; font-size:10px;"></i>
+                        <span class="att-name">ordenacao.pdf</span>
+                        <span class="att-size">2.4MB</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="foot-label">NOTA</div>
+                      <div class="note-box"><span class="note-text">"Incluir caso médio"</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="task-card task-collapsed">
+                  <div class="task-collapsed-row">
+                    <div class="task-cb unchecked"></div>
+                    <span class="task-title" style="flex: 1;">Exercícios cap. 5</span>
+                    <span class="sub-progress-text">0/3</span>
+                    <span class="task-tag tag-blue">Média</span>
+                    <span class="dash-task-deadline warning">Amanhã</span>
+                  </div>
+                </div>
+
+                <div class="task-card task-collapsed">
+                  <div class="task-collapsed-row">
+                    <div class="task-cb unchecked"></div>
+                    <span class="task-title" style="flex: 1;">Leitura Dijkstra</span>
+                    <span class="task-tag tag-muted">Baixa</span>
+                    <span class="dash-task-deadline muted">Sex</span>
+                  </div>
+                </div>
+
+                <div class="task-card task-collapsed" style="opacity: 0.55;">
+                  <div class="task-collapsed-row">
+                    <div class="task-cb checked"><i class="bi bi-check" style="color:#F8FAFC; font-size:8px;"></i></div>
+                    <span class="task-title done" style="flex: 1;">AED cap. 3</span>
+                    <span style="color:#22C55E; font-size:9px;">há 2 dias</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 3 - POMODORO -->
+<section class="block screen-section">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row g-5 align-items-start">
+      <div class="col-12 col-lg-5">
+        <div class="screen-tag">TELA 04 / POMODORO IMERSIVO</div>
+        <h3 class="screen-title fw-medium">Modo foco que remove distrações.</h3>
+        <p class="screen-desc">
+          A tela de Pomodoro usa um ambiente imersivo com blobs animadas em fundo, anel de progresso circular e controles minimalistas. O usuário escolhe entre 5 sons ambientes para criar a atmosfera ideal de estudo.
+        </p>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-circle" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Anel de progresso circular</h4>
+            <p>Gradiente teal→azul mostra quanto falta da sessão atual de 25 minutos</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-volume-up" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>5 sons ambientes</h4>
+            <p>Chuva, café, lo-fi, floresta ou silêncio — com slider de volume</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-play-fill" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Animações CSS otimizadas</h4>
+            <p>Blobs flutuando em loop usando transform e opacity (GPU-accelerated)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="screen-mockup">
+          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
+          <div class="mockup-frame pomo-frame">
+            <div class="pomo-blob a"></div>
+            <div class="pomo-blob b"></div>
+            <div class="pomo-blob c"></div>
+
+            <div class="pomo-content">
+              <div class="pomo-top">
+                <div class="pomo-back"><i class="bi bi-arrow-left"></i>Sair do modo foco</div>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="m-streak"><i class="bi bi-fire" style="color:#F59E0B; font-size:8px;"></i><span class="m-streak-num">7 dias</span></div>
+                  <span class="pomo-session d-none d-sm-inline">SESSÃO 3 / 4</span>
+                </div>
+              </div>
+
+              <div class="pomo-center">
+                <div class="pomo-chip">
+                  <div class="pomo-chip-dot"></div>
+                  <span class="pomo-chip-text">Estudando · Algoritmos</span>
+                </div>
+
+                <div class="pomo-ring">
+                  <svg width="100%" height="100%" viewBox="0 0 220 220">
+                    <defs>
+                      <linearGradient id="tgrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#14B8A6"/>
+                        <stop offset="100%" stop-color="#3B82F6"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="110" cy="110" r="95" fill="none" stroke="#1A1F26" stroke-width="3"/>
+                    <circle cx="110" cy="110" r="95" fill="none" stroke="url(#tgrad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="596" stroke-dashoffset="328" transform="rotate(-90 110 110)"/>
+                  </svg>
+                  <div class="pomo-ring-content">
+                    <div class="pomo-time">13:45</div>
+                    <div class="pomo-time-label">TEMPO RESTANTE</div>
+                  </div>
+                </div>
+
+                <div class="pomo-status">
+                  <div class="pomo-status-main">Em foco · 45% concluído</div>
+                  <div class="pomo-status-sub">Pausa de 5 min ao finalizar</div>
+                </div>
+
+                <div class="pomo-controls">
+                  <button class="pomo-btn-circle"><i class="bi bi-arrow-counterclockwise" style="color:#F8FAFC; font-size:12px;"></i></button>
+                  <button class="pomo-btn-main"><i class="bi bi-pause-fill"></i>Pausar</button>
+                  <button class="pomo-btn-circle"><i class="bi bi-skip-forward-fill" style="color:#F8FAFC; font-size:12px;"></i></button>
+                </div>
+              </div>
+
+              <div class="pomo-sounds">
+                <div class="pomo-sounds-label">SOM AMBIENTE</div>
+                <div class="pomo-sound-pills">
+                  <button class="pomo-sound active"><i class="bi bi-cloud-rain" style="color:#14B8A6;"></i>Chuva</button>
+                  <button class="pomo-sound"><i class="bi bi-cup-hot" style="color:#94A3B8;"></i>Café</button>
+                  <button class="pomo-sound"><i class="bi bi-music-note-beamed" style="color:#94A3B8;"></i>Lo-fi</button>
+                  <button class="pomo-sound"><i class="bi bi-tree" style="color:#94A3B8;"></i>Floresta</button>
+                  <button class="pomo-sound"><i class="bi bi-volume-mute" style="color:#94A3B8;"></i>Silêncio</button>
+                </div>
+                <div class="pomo-volume">
+                  <i class="bi bi-volume-down" style="color:#64748B; font-size:10px;"></i>
+                  <div class="pomo-volume-bar"><div class="pomo-volume-fill"></div></div>
+                  <i class="bi bi-volume-up" style="color:#94A3B8; font-size:10px;"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 4 - CALENDAR -->
+<section class="block screen-section">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row g-5 align-items-start flex-lg-row-reverse">
+      <div class="col-12 col-lg-5">
+        <div class="screen-tag">TELA 05 / AGENDA ACADÊMICA</div>
+        <h3 class="screen-title fw-medium">Visão mensal com toda a rotina.</h3>
+        <p class="screen-desc">
+          Grid de calendário com eventos coloridos por disciplina, destacando provas e entregas críticas. Sidebar com "Hoje", próximas entregas com countdown e estatísticas do mês em números grandes.
+        </p>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-calendar-event" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>3 níveis de hierarquia visual</h4>
+            <p>Dots para aulas rotineiras, chips para eventos especiais, bordas para críticos</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-alarm" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Countdown para entregas</h4>
+            <p>"Em 2 dias", "Em 4 dias" — cria senso de urgência útil</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-bar-chart" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Estatísticas do mês</h4>
+            <p>24 aulas, 3 provas, 5 entregas, 12h estudadas em um só olhar</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="screen-mockup">
+          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
+          <div class="mockup-frame">
+            <div class="m-nav">
+              <div class="m-brand"><div class="m-logo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><span class="m-brand-text">FOCUS</span></div>
+              <div class="m-nav-links d-none d-sm-flex">
+                <span class="m-nav-link">Início</span>
+                <span class="m-nav-link">Tarefas</span>
+                <span class="m-nav-link active">Agenda</span>
+                <span class="m-nav-link">Pomodoro</span>
+              </div>
+              <div class="m-nav-right">
+                <div class="m-streak"><i class="bi bi-fire" style="color:#F59E0B; font-size:9px;"></i><span class="m-streak-num">7</span></div>
+                <div class="m-avatar">LS</div>
+              </div>
+            </div>
+
+            <div class="cal-main">
+              <div class="cal-head">
+                <div class="cal-left">
+                  <h2>Agenda</h2>
+                  <div class="cal-nav">
+                    <button class="cal-nav-btn"><i class="bi bi-chevron-left" style="font-size:8px;"></i></button>
+                    <span class="cal-month">Abril 2026</span>
+                    <button class="cal-nav-btn"><i class="bi bi-chevron-right" style="font-size:8px;"></i></button>
+                    <button class="cal-today-btn">Hoje</button>
+                  </div>
+                </div>
+                <div class="cal-toolbar">
+                  <div class="cal-view d-none d-sm-flex">
+                    <span class="cal-view-btn active">Mês</span>
+                    <span class="cal-view-btn">Semana</span>
+                    <span class="cal-view-btn">Dia</span>
+                  </div>
+                  <button class="cal-new"><i class="bi bi-plus"></i>Novo</button>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12 col-md-8">
+                  <div class="cal-days-header">
+                    <div class="cal-day-name">DOM</div><div class="cal-day-name">SEG</div><div class="cal-day-name">TER</div><div class="cal-day-name">QUA</div><div class="cal-day-name">QUI</div><div class="cal-day-name">SEX</div><div class="cal-day-name">SÁB</div>
+                  </div>
+
+                  <div class="cal-grid">
+                    <div class="cal-cell muted"><div class="cal-day-num muted">29</div></div>
+                    <div class="cal-cell muted"><div class="cal-day-num muted">30</div></div>
+                    <div class="cal-cell muted"><div class="cal-day-num muted">31</div></div>
+                    <div class="cal-cell"><div class="cal-day-num">1</div><div><span class="cal-dot" style="background:#3B82F6;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">2</div><div><span class="cal-dot" style="background:#14B8A6;"></span><span class="cal-dot" style="background:#A855F7;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">3</div><div><span class="cal-dot" style="background:#F59E0B;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">4</div></div>
+
+                    <div class="cal-cell"><div class="cal-day-num">5</div></div>
+                    <div class="cal-cell"><div class="cal-day-num">6</div><div><span class="cal-dot" style="background:#A855F7;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">7</div><div><span class="cal-dot" style="background:#14B8A6;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">8</div><div><span class="cal-dot" style="background:#3B82F6;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">9</div><div><span class="cal-dot" style="background:#14B8A6;"></span><span class="cal-dot" style="background:#A855F7;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">10</div><div><span class="cal-dot" style="background:#F59E0B;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">11</div></div>
+
+                    <div class="cal-cell"><div class="cal-day-num">12</div></div>
+                    <div class="cal-cell"><div class="cal-day-num">13</div><div><span class="cal-dot" style="background:#A855F7;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">14</div><div><span class="cal-dot" style="background:#14B8A6;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">15</div><div><span class="cal-dot" style="background:#3B82F6;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">16</div><div><span class="cal-dot" style="background:#14B8A6;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">17</div><span class="cal-chip cal-chip-pink">Inglês</span></div>
+                    <div class="cal-cell"><div class="cal-day-num">18</div></div>
+
+                    <div class="cal-cell"><div class="cal-day-num">19</div></div>
+                    <div class="cal-cell today">
+                      <div class="cal-day-num" style="color:#F8FAFC;">20</div>
+                      <span class="cal-chip cal-chip-white">Eng Soft</span>
+                    </div>
+                    <div class="cal-cell"><div class="cal-day-num">21</div><div><span class="cal-dot" style="background:#14B8A6;"></span></div></div>
+                    <div class="cal-cell" style="border-color: rgba(59, 130, 246, 0.4);"><div class="cal-day-num">22</div><span class="cal-chip cal-chip-blue">BD</span></div>
+                    <div class="cal-cell"><div class="cal-day-num">23</div><div><span class="cal-dot" style="background:#14B8A6;"></span></div></div>
+                    <div class="cal-cell" style="border-color: rgba(239, 68, 68, 0.4);"><div class="cal-day-num">24</div><span class="cal-chip cal-chip-danger">Prova</span></div>
+                    <div class="cal-cell"><div class="cal-day-num">25</div></div>
+
+                    <div class="cal-cell"><div class="cal-day-num">26</div></div>
+                    <div class="cal-cell"><div class="cal-day-num">27</div><div><span class="cal-dot" style="background:#A855F7;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">28</div><div><span class="cal-dot" style="background:#14B8A6;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">29</div><div><span class="cal-dot" style="background:#3B82F6;"></span></div></div>
+                    <div class="cal-cell"><div class="cal-day-num">30</div><span class="cal-chip cal-chip-purple">Eng</span></div>
+                    <div class="cal-cell muted"><div class="cal-day-num muted">1</div></div>
+                    <div class="cal-cell muted"><div class="cal-day-num muted">2</div></div>
+                  </div>
+
+                  <div class="cal-legend">
+                    <span class="legend-label">LEGENDA</span>
+                    <div class="legend-item"><div class="legend-dot" style="background:#14B8A6;"></div><span class="legend-name">Alg.</span></div>
+                    <div class="legend-item"><div class="legend-dot" style="background:#3B82F6;"></div><span class="legend-name">BD</span></div>
+                    <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;"></div><span class="legend-name">Disc.</span></div>
+                    <div class="legend-item"><div class="legend-dot" style="background:#A855F7;"></div><span class="legend-name">Eng.</span></div>
+                    <div class="legend-item"><div class="legend-dot" style="background:#EC4899;"></div><span class="legend-name">Inglês</span></div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <div class="cal-today-card">
+                    <div class="tc-head">
+                      <span class="tc-label">HOJE</span>
+                      <span class="tc-date">20 ABR</span>
+                    </div>
+                    <div class="tc-list">
+                      <div class="tc-item"><span class="tc-time">10:00</span><span class="tc-name">Eng. Software</span></div>
+                      <div class="tc-item"><span class="tc-time">15:00</span><span class="tc-name">Estudo BD</span></div>
+                      <div class="tc-item"><span class="tc-time">19:00</span><span class="tc-name">Pomodoro</span></div>
+                    </div>
+                  </div>
+
+                  <div class="cal-up-card">
+                    <div class="cal-up-label">PRÓXIMAS ENTREGAS</div>
+                    <div class="up-list">
+                      <div class="up-item blue">
+                        <div class="up-name">Relatório Ord.</div>
+                        <div class="up-meta"><span class="up-days danger">EM 2 DIAS</span></div>
+                      </div>
+                      <div class="up-item danger">
+                        <div class="up-name">Prova Alg.</div>
+                        <div class="up-meta"><span class="up-days warning">EM 4 DIAS</span></div>
+                      </div>
+                      <div class="up-item purple">
+                        <div class="up-name">Entrega Eng.</div>
+                        <div class="up-meta"><span class="up-days muted">EM 10 DIAS</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cal-month-stats">
+                    <div class="cms-label">ESTE MÊS</div>
+                    <div class="row g-2">
+                      <div class="col-6">
+                        <p class="cms-num" style="color:#14B8A6;">24</p>
+                        <p class="cms-sub">Aulas</p>
+                      </div>
+                      <div class="col-6">
+                        <p class="cms-num" style="color:#F59E0B;">3</p>
+                        <p class="cms-sub">Provas</p>
+                      </div>
+                      <div class="col-6">
+                        <p class="cms-num" style="color:#3B82F6;">5</p>
+                        <p class="cms-sub">Entregas</p>
+                      </div>
+                      <div class="col-6">
+                        <p class="cms-num" style="color:#A855F7;">12h</p>
+                        <p class="cms-sub">Estudadas</p>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 5 - PROFILE -->
+<section class="block screen-section">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row g-5 align-items-start">
+      <div class="col-12 col-lg-5">
+        <div class="screen-tag">TELA 06 / PERFIL + ESTATÍSTICAS</div>
+        <h3 class="screen-title fw-medium">Seu progresso, visualmente poderoso.</h3>
+        <p class="screen-desc">
+          Dashboard pessoal com heatmap estilo GitHub mostrando 3 meses de atividade, conquistas desbloqueadas, gráfico de evolução de notas e notas atuais por disciplina. Tudo em um layout denso mas organizado.
+        </p>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-grid-3x3" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Heatmap de consistência</h4>
+            <p>91 células em CSS Grid puro — 5 níveis de intensidade teal</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-trophy" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Sistema de conquistas</h4>
+            <p>8 de 24 badges desbloqueados com ícones e descrições personalizadas</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-graph-up-arrow" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Gráfico SVG customizado</h4>
+            <p>Evolução de notas do 1º ao 3º semestre com área sombreada</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="screen-mockup">
+          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
+          <div class="mockup-frame">
+            <div class="m-nav">
+              <div class="m-brand"><div class="m-logo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><span class="m-brand-text">FOCUS</span></div>
+              <div class="m-nav-links d-none d-sm-flex">
+                <span class="m-nav-link">Início</span>
+                <span class="m-nav-link">Tarefas</span>
+                <span class="m-nav-link">Pomodoro</span>
+                <span class="m-nav-link active">Perfil</span>
+              </div>
+              <div class="m-nav-right">
+                <div class="m-streak"><i class="bi bi-fire" style="color:#F59E0B; font-size:9px;"></i><span class="m-streak-num">7</span></div>
+                <div class="m-avatar">LS</div>
+              </div>
+            </div>
+
+            <div class="prof-header">
+              <div class="prof-top">
+                <div class="prof-avatar">
+                  LS
+                  <div class="prof-edit-badge"><i class="bi bi-pencil-fill" style="color:#14B8A6; font-size:8px;"></i></div>
+                </div>
+                <div class="prof-info">
+                  <div class="prof-name-row">
+                    <span class="prof-name">Pedro Sigismundo</span>
+                    <span class="prof-level-badge">NÍVEL 12</span>
+                  </div>
+                  <div class="prof-course">Ciência da Computação · 1º semestre</div>
+                  <div class="prof-xp-wrap">
+                    <div class="xp-row">
+                      <span class="xp-label">XP NÍVEL 12</span>
+                      <span class="xp-value">840 / 1000</span>
+                    </div>
+                    <div class="xp-bar"><div class="xp-fill"></div></div>
+                  </div>
+                </div>
+                <div class="prof-actions">
+                  <button class="prof-btn"><i class="bi bi-pencil"></i>Editar</button>
+                  <button class="prof-btn danger">Sair</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="prof-content">
+              <div class="row g-2 mb-3">
+                <div class="col-6 col-md-3">
+                  <div class="pstat">
+                    <div class="pstat-head">
+                      <span class="pstat-label">MÉDIA</span>
+                      <i class="bi bi-graph-up" style="color:#14B8A6; font-size:9px;"></i>
+                    </div>
+                    <div class="pstat-value">8.4</div>
+                    <div class="pstat-sub" style="color:#14B8A6;">↑ +0.3</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="pstat">
+                    <div class="pstat-head">
+                      <span class="pstat-label">HORAS</span>
+                      <i class="bi bi-clock" style="color:#3B82F6; font-size:9px;"></i>
+                    </div>
+                    <div class="pstat-value">128h</div>
+                    <div class="pstat-sub" style="color:var(--text-secondary);">30 dias</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="pstat">
+                    <div class="pstat-head">
+                      <span class="pstat-label">POMOS</span>
+                      <i class="bi bi-circle-fill" style="color:#EF4444; font-size:8px;"></i>
+                    </div>
+                    <div class="pstat-value">247</div>
+                    <div class="pstat-sub" style="color:var(--text-secondary);">sessões</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="pstat">
+                    <div class="pstat-head">
+                      <span class="pstat-label">STREAK</span>
+                      <i class="bi bi-fire" style="color:#F59E0B; font-size:9px;"></i>
+                    </div>
+                    <div class="pstat-value">7</div>
+                    <div class="pstat-sub" style="color:#F59E0B;">recorde: 21</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="heatmap-card">
+                <div class="hm-header">
+                  <div>
+                    <div class="hm-title">Atividade dos últimos 3 meses</div>
+                    <div class="hm-subtitle"><span style="color:#14B8A6;" class="mono fw-bold">78</span> dias com estudo · <span style="color:#14B8A6;" class="mono fw-bold">85%</span> consistência</div>
+                  </div>
+                  <div class="hm-legend">
+                    <span class="hm-leg-text">Menos</span>
+                    <div class="hm-leg-cell hm-l0"></div>
+                    <div class="hm-leg-cell hm-l1"></div>
+                    <div class="hm-leg-cell hm-l2"></div>
+                    <div class="hm-leg-cell hm-l3"></div>
+                    <div class="hm-leg-cell hm-l4"></div>
+                    <span class="hm-leg-text">Mais</span>
+                  </div>
+                </div>
+
+                <div class="heatmap-body">
+                  <div class="hm-day-labels">
+                    <span class="hm-day-label">Seg</span>
+                    <span style="height:8px;"></span>
+                    <span class="hm-day-label">Qua</span>
+                    <span style="height:8px;"></span>
+                    <span class="hm-day-label">Sex</span>
+                    <span style="height:8px;"></span>
+                    <span style="height:8px;"></span>
+                  </div>
+                  <div class="hm-grid" id="heatmap-grid"></div>
+                </div>
+
+                <div class="hm-months">
+                  <span class="hm-month-label">FEV</span>
+                  <span class="hm-month-label">MAR</span>
+                  <span class="hm-month-label">ABR</span>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-2">
+                <div class="col-12 col-md-6">
+                  <div class="ach-card">
+                    <div class="ach-head">
+                      <span class="ach-title">Conquistas</span>
+                      <span class="ach-count">8 / 24</span>
+                    </div>
+                    <div class="row g-2">
+                      <div class="col-3">
+                        <div class="ach-item">
+                          <div class="ach-badge warning"><i class="bi bi-fire" style="color:#F59E0B; font-size:14px;"></i></div>
+                          <div class="ach-name">7 dias</div>
+                          <div class="ach-sub">Streak</div>
+                        </div>
+                      </div>
+                      <div class="col-3">
+                        <div class="ach-item">
+                          <div class="ach-badge danger"><i class="bi bi-circle-fill" style="color:#EF4444; font-size:12px;"></i></div>
+                          <div class="ach-name">100 pomos</div>
+                          <div class="ach-sub">Foco</div>
+                        </div>
+                      </div>
+                      <div class="col-3">
+                        <div class="ach-item">
+                          <div class="ach-badge teal"><i class="bi bi-check2" style="color:#14B8A6; font-size:14px;"></i></div>
+                          <div class="ach-name">50 tarefas</div>
+                          <div class="ach-sub">Produtivo</div>
+                        </div>
+                      </div>
+                      <div class="col-3">
+                        <div class="ach-item">
+                          <div class="ach-badge blue"><i class="bi bi-star-fill" style="color:#3B82F6; font-size:12px;"></i></div>
+                          <div class="ach-name">Média 8+</div>
+                          <div class="ach-sub">Excelência</div>
+                        </div>
+                      </div>
+                      <div class="col-3">
+                        <div class="ach-item locked">
+                          <div class="ach-badge locked"><i class="bi bi-lock" style="color:#64748B; font-size:11px;"></i></div>
+                          <div class="ach-name">30 dias</div>
+                          <div class="ach-sub">Streak</div>
+                        </div>
+                      </div>
+                      <div class="col-3">
+                        <div class="ach-item locked">
+                          <div class="ach-badge locked"><i class="bi bi-lock" style="color:#64748B; font-size:11px;"></i></div>
+                          <div class="ach-name">5h AM</div>
+                          <div class="ach-sub">Madrugador</div>
+                        </div>
+                      </div>
+                      <div class="col-3">
+                        <div class="ach-item locked">
+                          <div class="ach-badge locked"><i class="bi bi-lock" style="color:#64748B; font-size:11px;"></i></div>
+                          <div class="ach-name">Média 9+</div>
+                          <div class="ach-sub">Mestre</div>
+                        </div>
+                      </div>
+                      <div class="col-3">
+                        <div class="ach-item locked">
+                          <div class="ach-badge locked"><i class="bi bi-lock" style="color:#64748B; font-size:11px;"></i></div>
+                          <div class="ach-name">500 pomos</div>
+                          <div class="ach-sub">Lenda</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="chart-card">
+                    <div class="chart-head">
+                      <span class="chart-title">Evolução das notas</span>
+                      <span class="chart-trend">↗ crescendo</span>
+                    </div>
+                    <svg width="100%" height="120" viewBox="0 0 280 120" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.3"/>
+                          <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <line x1="0" y1="25" x2="280" y2="25" stroke="#242B33" stroke-width="0.5" stroke-dasharray="2,3"/>
+                      <line x1="0" y1="60" x2="280" y2="60" stroke="#242B33" stroke-width="0.5" stroke-dasharray="2,3"/>
+                      <line x1="0" y1="95" x2="280" y2="95" stroke="#242B33" stroke-width="0.5" stroke-dasharray="2,3"/>
+                      <path d="M 10 78 L 55 64 L 100 68 L 145 47 L 190 38 L 235 34 L 270 25 L 270 115 L 10 115 Z" fill="url(#chartGrad)"/>
+                      <path d="M 10 78 L 55 64 L 100 68 L 145 47 L 190 38 L 235 34 L 270 25" fill="none" stroke="#14B8A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="10" cy="78" r="3" fill="#0F1419" stroke="#14B8A6" stroke-width="1.5"/>
+                      <circle cx="55" cy="64" r="3" fill="#0F1419" stroke="#14B8A6" stroke-width="1.5"/>
+                      <circle cx="100" cy="68" r="3" fill="#0F1419" stroke="#14B8A6" stroke-width="1.5"/>
+                      <circle cx="145" cy="47" r="3" fill="#0F1419" stroke="#14B8A6" stroke-width="1.5"/>
+                      <circle cx="190" cy="38" r="3" fill="#0F1419" stroke="#14B8A6" stroke-width="1.5"/>
+                      <circle cx="235" cy="34" r="3" fill="#0F1419" stroke="#14B8A6" stroke-width="1.5"/>
+                      <circle cx="270" cy="25" r="4" fill="#14B8A6" stroke="#F8FAFC" stroke-width="1.5"/>
+                      <rect x="218" y="4" width="52" height="16" rx="4" fill="#14B8A6"/>
+                      <text x="244" y="15" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="#F8FAFC">8.4</text>
+                      <text x="10" y="118" font-family="Space Grotesk, sans-serif" font-size="8" fill="#64748B">1º sem</text>
+                      <text x="140" y="118" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" fill="#64748B">2º sem</text>
+                      <text x="270" y="118" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="8" fill="#64748B">3º sem</text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="disc-card">
+                <div class="disc-head">
+                  <span class="disc-title">Disciplinas atuais</span>
+                  <span class="disc-sub">1º semestre · 2026</span>
+                </div>
+                <div class="row g-2">
+                  <div class="col-6 col-md">
+                    <div class="disc-item teal">
+                      <div class="disc-row"><span class="disc-name">Alg.</span><span class="disc-grade success">8.7</span></div>
+                      <div class="disc-bar"><div class="disc-fill" style="width:87%; background:#14B8A6;"></div></div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="disc-item blue">
+                      <div class="disc-row"><span class="disc-name">BD</span><span class="disc-grade success">8.2</span></div>
+                      <div class="disc-bar"><div class="disc-fill" style="width:82%; background:#3B82F6;"></div></div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="disc-item warning">
+                      <div class="disc-row"><span class="disc-name">Disc.</span><span class="disc-grade warning">7.5</span></div>
+                      <div class="disc-bar"><div class="disc-fill" style="width:75%; background:#F59E0B;"></div></div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="disc-item purple">
+                      <div class="disc-row"><span class="disc-name">Eng.</span><span class="disc-grade success">9.1</span></div>
+                      <div class="disc-bar"><div class="disc-fill" style="width:91%; background:#A855F7;"></div></div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="disc-item pink">
+                      <div class="disc-row"><span class="disc-name">Inglês</span><span class="disc-grade success">8.5</span></div>
+                      <div class="disc-bar"><div class="disc-fill" style="width:85%; background:#EC4899;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section id="principles" class="block screen-section">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row mb-5">
+      <div class="col-12 col-xl-8">
+        <div class="section-num">03 / PRINCÍPIOS DE DESIGN</div>
+        <h2 class="section-title fw-medium">Por trás de cada decisão.</h2>
+        <p class="section-subtitle">
+          Todo o projeto foi construído sobre 4 pilares fundamentais que garantem consistência, usabilidade e impacto visual. Esses princípios aparecem repetidamente em todas as telas.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="principle">
+          <div class="principle-icon"><i class="bi bi-grid" style="color:#14B8A6; font-size:22px;"></i></div>
+          <div class="principle-title">Design System consistente</div>
+          <p class="principle-desc">
+            Os mesmos componentes, cores e tipografia aparecem em todas as 6 telas. A nav bar, os cards, os botões e os badges são reutilizados, criando um idioma visual coeso.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="principle">
+          <div class="principle-icon"><i class="bi bi-star" style="color:#14B8A6; font-size:22px;"></i></div>
+          <div class="principle-title">Hierarquia visual clara</div>
+          <p class="principle-desc">
+            Elementos importantes recebem cores vibrantes, ícones distintos e tamanhos maiores. Elementos secundários usam tons de cinza e opacidade reduzida.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="principle">
+          <div class="principle-icon"><i class="bi bi-info-circle" style="color:#14B8A6; font-size:22px;"></i></div>
+          <div class="principle-title">Cores com significado</div>
+          <p class="principle-desc">
+            Cada cor tem um papel específico. Teal para ações, azul para informação, verde para sucesso, vermelho para urgência. As cores das disciplinas são fixas em todo o app.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="principle">
+          <div class="principle-icon"><i class="bi bi-lightning" style="color:#14B8A6; font-size:22px;"></i></div>
+          <div class="principle-title">Gamificação inteligente</div>
+          <p class="principle-desc">
+            Streak, níveis, XP e conquistas não são enfeites: estão conectados a métricas reais de estudo e incentivam hábitos saudáveis de produtividade acadêmica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT AUTHOR -->
+<section id="about" class="block screen-section">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row g-5 align-items-center">
+      <div class="col-12 col-lg-5">
+        <div class="section-num">05 / SOBRE O AUTOR</div>
+        <h2 class="section-title fw-medium">Pedro Henrique Sigismundo</h2>
+        <p style="font-size: 16px; color: var(--text-secondary); margin-bottom: 24px;">22 anos · 1º Semestre · Ciência da Computação</p>
+        
+        <p class="section-subtitle" style="margin-bottom: 20px;">
+          Oi! Eu sou o Pedro Henrique Sigismundo, tenho 22 anos e estou no primeiro semestre de Ciência da Computação. Estou começando agora nessa área, mas já posso dizer que estou curtindo bastante tudo que envolve tecnologia e programação.
+        </p>
+        
+        <p class="section-subtitle" style="margin-bottom: 20px;">
+          Sempre gostei de entender como as coisas funcionam, e a computação acabou despertando ainda mais essa curiosidade. Esse projeto surgiu como uma atividade da faculdade, mas também como uma ideia que eu quis tirar do papel e começar a desenvolver por conta própria.
+        </p>
+
+        <p class="section-subtitle" style="margin-bottom: 24px;">
+          Ainda estou no início da jornada, aprendendo bastante e explorando novas possibilidades, mas estou bem animado com tudo que ainda vem pela frente 🚀
+        </p>
+
+        <div style="display: flex; gap: 12px; margin-top: 32px;">
+          <div class="lf-item">
+            <div class="lf-icon teal"><i class="bi bi-palette" style="color:#14B8A6; font-size:11px;"></i></div>
+            <div>
+              <div class="lf-title">Design & UX</div>
+              <div class="lf-desc">Apaixonado por experiência</div>
+            </div>
+          </div>
+          <div class="lf-item">
+            <div class="lf-icon blue"><i class="bi bi-code-square" style="color:#3B82F6; font-size:11px;"></i></div>
+            <div>
+              <div class="lf-title">Desenvolvimento</div>
+              <div class="lf-desc">Transformando ideias em código</div>
+            </div>
+          </div>
+          <div class="lf-item">
+            <div class="lf-icon warning"><i class="bi bi-lightbulb" style="color:#F59E0B; font-size:11px;"></i></div>
+            <div>
+              <div class="lf-title">Inovação</div>
+              <div class="lf-desc">Resolvendo problemas reais</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="screen-mockup">
+          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
+          <div class="mockup-frame" style="display: flex; align-items: center; justify-content: center; min-height: 500px;">
+            <div style="text-align: center; padding: 40px;">
+              <div style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--teal-primary), var(--blue-primary)); border-radius: 20px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-person-fill" style="color: var(--text-primary); font-size: 60px;"></i>
+              </div>
+              <h3 class="screen-title fw-medium" style="margin-bottom: 8px;">Pedro Henrique Sigismundo</h3>
+              <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 14px;">22 anos | Ciência da Computação | 1º Semestre</p>
+              <div style="background: var(--grafite-card); border: 1px solid var(--grafite-border); border-radius: 12px; padding: 20px; text-align: left;">
+                <p style="color: var(--text-secondary); font-size: 13px; line-height: 1.6; margin: 0;">
+                  Criador do <strong style="color: var(--text-primary);">FOCUS</strong>, um projeto acadêmico que explora design systems, UI/UX e a criação de soluções digitais para estudantes universitários.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row g-4 mb-5">
+      <div class="col-12 col-md-6 col-lg-5">
+        <div class="d-flex align-items-center gap-2">
+          <div class="brand-logo-sq">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <span class="fw-medium" style="font-size:18px; letter-spacing:-0.3px;">FOCUS</span>
+        </div>
+        <p class="footer-brand-desc">
+          Projeto acadêmico de UI/UX apresentando uma plataforma de produtividade para estudantes universitários. Construído com foco em design system, consistência visual e experiência do usuário.
+        </p>
+      </div>
+
+      <div class="col-6 col-md-2 col-lg footer-col">
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="#identity">Identidade</a></li>
+          <li><a href="#screens">Telas</a></li>
+          <li><a href="#principles">Princípios</a></li>
+          <li><a href="#about">Sobre</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-2 col-lg footer-col">
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="https://fonts.google.com/specimen/Space+Grotesk" target="_blank">Space Grotesk</a></li>
+          <li><a href="https://fonts.google.com/specimen/Space+Mono" target="_blank">Space Mono</a></li>
+          <li><a href="https://icons.getbootstrap.com/" target="_blank">Bootstrap Icons</a></li>
+          <li><a href="https://figma.com" target="_blank">Figma</a></li>
+        </ul>
+      </div>
+
+      <div class="col-12 col-md-2 col-lg footer-col">
+        <h4>Acadêmico</h4>
+        <ul>
+          <li><a href="#">Ciência da Computação</a></li>
+          <li><a href="#">1º semestre · 2026</a></li>
+          <li><a href="#">Disciplina de UI/UX</a></li>
+          <li><a href="#">Projeto individual</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="mono">© 2026 FOCUS · PROJETO ACADÊMICO</span>
+      <span>Ciência da Computação · Todos os direitos reservados</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Generate heatmap cells with realistic pattern
+  const grid = document.getElementById('heatmap-grid');
+  if (grid) {
+    const pattern = [
+      [1,2,1,2,1,0,0],
+      [2,1,2,2,3,1,0],
+      [1,2,3,2,2,0,1],
+      [2,3,2,3,2,1,0],
+      [3,2,2,3,3,0,1],
+      [0,1,1,2,0,0,0],
+      [2,3,2,3,2,1,0],
+      [3,4,3,2,3,1,1],
+      [2,3,4,3,2,0,1],
+      [3,3,2,4,3,1,0],
+      [4,3,4,3,4,2,1],
+      [3,4,3,4,4,2,2],
+      [4,4,3,1,0,0,0]
+    ];
+
+    for (let col = 0; col < 13; col++) {
+      for (let row = 0; row < 7; row++) {
+        const cell = document.createElement('div');
+        cell.className = 'hm-cell hm-l' + pattern[col][row];
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  // Smooth scroll for anchors and collapse navbar on mobile
+  document.querySelectorAll('a.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const collapse = document.getElementById('mainNav');
+      if (collapse.classList.contains('show')) {
+        new bootstrap.Collapse(collapse).hide();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
