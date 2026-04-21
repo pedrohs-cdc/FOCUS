@@ -307,7 +307,24 @@
     box-shadow:
       0 30px 80px -20px rgba(13, 148, 136, 0.15),
       0 20px 50px -20px rgba(0, 0, 0, 0.6);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
+  a.mockup-link { display: block; text-decoration: none; color: inherit; position: relative; }
+  a.mockup-link:hover .screen-mockup {
+    transform: translateY(-4px);
+    box-shadow: 0 40px 90px -20px rgba(13, 148, 136, 0.3), 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+  }
+  a.mockup-link::after {
+    content: "Clique para abrir →";
+    position: absolute; top: 24px; right: 24px;
+    background: var(--teal-primary); color: var(--text-primary);
+    padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 500;
+    opacity: 0; transform: translateY(-4px); transition: all 0.3s;
+    pointer-events: none; z-index: 10;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  a.mockup-link:hover::after { opacity: 1; transform: translateY(0); }
   .mockup-dots { display: flex; gap: 6px; margin-bottom: 10px; padding-left: 4px; }
   .mockup-dots div { width: 10px; height: 10px; border-radius: 50%; }
   .mockup-frame {
@@ -1092,7 +1109,7 @@
         <li class="nav-item"><a class="nav-link" href="#principles">Princípios</a></li>
         <li class="nav-item"><a class="nav-link" href="#about">Sobre</a></li>
       </ul>
-      <button class="btn btn-teal rounded-3 px-3 py-2 d-none d-lg-inline-block" style="font-size:13px;">Login / Sign Up</button>
+      <a href="app/login.html" class="btn btn-teal rounded-3 px-3 py-2 d-none d-lg-inline-block text-decoration-none" style="font-size:13px;"><i class="bi bi-box-arrow-in-right me-1"></i>Login / Sign Up</a>
     </div>
   </div>
 </nav>
@@ -1119,6 +1136,15 @@
         <p class="hero-description">
           FOCUS é um aplicativo web de produtividade acadêmica que unifica tarefas, cronômetro Pomodoro, agenda e estatísticas de estudo em uma interface escura, elegante e focada.
         </p>
+
+        <div class="d-flex flex-wrap gap-3 mb-5">
+          <a href="app/login.html" class="btn btn-teal rounded-3 px-4 py-3 text-decoration-none d-inline-flex align-items-center gap-2" style="font-size:15px; font-weight:500;">
+            <i class="bi bi-box-arrow-in-right"></i>Entrar no app
+          </a>
+          <a href="#screens" class="btn rounded-3 px-4 py-3 text-decoration-none d-inline-flex align-items-center gap-2" style="font-size:15px; background: transparent; color: var(--text-primary); border: 1px solid var(--grafite-border);">
+            <i class="bi bi-eye"></i>Ver as telas primeiro
+          </a>
+        </div>
 
         <div class="row g-3 g-md-4">
           <div class="col-6 col-md-3">
@@ -1278,192 +1304,12 @@
   </div>
 </section>
 
-<!-- SCREEN 6 - LOGIN -->
-<section class="block screen-section">
-  <div class="container-xxl px-3 px-md-5">
-    <div class="row g-5 align-items-start flex-lg-row-reverse">
-      <div class="col-12 col-lg-5">
-        <div class="screen-tag">TELA 01 / LOGIN</div>
-        <h3 class="screen-title fw-medium">A porta de entrada do aplicativo.</h3>
-        <p class="screen-desc">
-          Layout split-screen com formulário limpo à esquerda e painel ilustrativo com prova social, mockup flutuante e feature chips à direita. Login com Google e GitHub — padrões modernos de autenticação.
-        </p>
-        <div class="feature-item">
-          <div class="feature-icon"><i class="bi bi-shield-check" style="color:#14B8A6;"></i></div>
-          <div class="feature-content">
-            <h4>Validação visual em tempo real</h4>
-            <p>Borda teal e check verde indicam campos preenchidos corretamente</p>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon"><i class="bi bi-circle-half" style="color:#14B8A6;"></i></div>
-          <div class="feature-content">
-            <h4>Glassmorphism moderno</h4>
-            <p>Backdrop-filter blur no mockup flutuante — técnica iOS 16+ e Windows 11</p>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon"><i class="bi bi-people" style="color:#14B8A6;"></i></div>
-          <div class="feature-content">
-            <h4>Prova social integrada</h4>
-            <p>"+2.400 estudantes focados agora" com bolinha pulsante ao vivo</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12 col-lg-7">
-        <div class="screen-mockup">
-          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
-          <div class="mockup-frame">
-            <div class="login-wrap">
-
-              <div class="login-form">
-                <div class="login-logo">
-                  <div class="login-logo-sq"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
-                  <span class="login-logo-name">FOCUS</span>
-                </div>
-
-                <div class="login-center">
-                  <div class="login-title">Bem-vindo de volta</div>
-                  <div class="login-subtitle">Continue de onde parou nos seus estudos</div>
-
-                  <div class="login-toggle">
-                    <span class="login-tab active">Entrar</span>
-                    <span class="login-tab">Cadastrar</span>
-                  </div>
-
-                  <div class="login-field">
-                    <label class="login-field-label">E-MAIL INSTITUCIONAL</label>
-                    <div class="login-input active">
-                      <i class="bi bi-envelope" style="color:#14B8A6; font-size:10px;"></i>
-                      <span class="login-input-text">pedro.sigismundo@universidade.edu</span>
-                      <i class="bi bi-check2" style="color:#14B8A6; font-size:11px;"></i>
-                    </div>
-                  </div>
-
-                  <div class="login-field">
-                    <div class="login-field-row">
-                      <label class="login-field-label">SENHA</label>
-                      <span class="login-forgot">Esqueceu?</span>
-                    </div>
-                    <div class="login-input">
-                      <i class="bi bi-lock" style="color:#94A3B8; font-size:10px;"></i>
-                      <span class="login-input-text mono">••••••••••</span>
-                      <i class="bi bi-eye" style="color:#94A3B8; font-size:10px;"></i>
-                    </div>
-                  </div>
-
-                  <div class="login-remember">
-                    <div class="login-cb"><i class="bi bi-check" style="color:#F8FAFC; font-size:8px;"></i></div>
-                    <span class="login-remember-text">Manter conectado neste dispositivo</span>
-                  </div>
-
-                  <button class="login-submit">
-                    Entrar
-                    <i class="bi bi-arrow-right"></i>
-                  </button>
-
-                  <div class="login-divider">
-                    <div class="login-div-line"></div>
-                    <span class="login-div-text">OU CONTINUE COM</span>
-                    <div class="login-div-line"></div>
-                  </div>
-
-                  <div class="login-socials">
-                    <button class="login-social-btn">
-                      <i class="bi bi-google" style="color:#4285F4;"></i>Google
-                    </button>
-                    <button class="login-social-btn">
-                      <i class="bi bi-github"></i>GitHub
-                    </button>
-                  </div>
-
-                  <p class="login-bottom">
-                    Novo no FOCUS? <span class="login-bottom-link">Criar conta grátis</span>
-                  </p>
-                </div>
-
-                <div class="login-footer">
-                  <span class="login-footer-text mono">v1.0.0</span>
-                  <span class="login-footer-text">© 2026 FOCUS</span>
-                </div>
-              </div>
-
-              <div class="login-hero">
-                <div class="login-hero-grid"></div>
-                <div class="login-hero-blob a"></div>
-                <div class="login-hero-blob b"></div>
-
-                <div class="login-hero-content">
-                  <div>
-                    <div class="login-hero-badge">
-                      <div class="pomo-chip-dot"></div>
-                      <span class="login-hero-badge-text">+2.400 estudantes focados agora</span>
-                    </div>
-                    <div class="login-hero-h">Estude com foco.<br><span class="accent">Evolua com propósito.</span></div>
-                    <div class="login-hero-desc">Organize disciplinas, controle prazos e construa hábitos de estudo consistentes em um só lugar.</div>
-                  </div>
-
-                  <div class="login-floating-mockup">
-                    <div class="lfm-top">
-                      <div class="lfm-status">
-                        <div class="lfm-dot pomo-chip-dot"></div>
-                        <span class="lfm-status-text">EM FOCO</span>
-                      </div>
-                      <span class="lfm-session">SESSÃO 3/4</span>
-                    </div>
-                    <div class="lfm-center">
-                      <div class="lfm-time">13:45</div>
-                      <div class="lfm-sub">Algoritmos · 45% concluído</div>
-                    </div>
-                    <div class="row g-2 mt-2">
-                      <div class="col-4 text-center"><p class="lfm-stat-num">7</p><p class="lfm-stat-label">dias streak</p></div>
-                      <div class="col-4 text-center"><p class="lfm-stat-num">8.4</p><p class="lfm-stat-label">média</p></div>
-                      <div class="col-4 text-center"><p class="lfm-stat-num">247</p><p class="lfm-stat-label">pomos</p></div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div class="lf-item">
-                      <div class="lf-icon teal"><i class="bi bi-check2" style="color:#14B8A6; font-size:11px;"></i></div>
-                      <div>
-                        <div class="lf-title">Tarefas com subtarefas</div>
-                        <div class="lf-desc">Controle total do que fazer</div>
-                      </div>
-                    </div>
-                    <div class="lf-item">
-                      <div class="lf-icon blue"><i class="bi bi-clock" style="color:#3B82F6; font-size:11px;"></i></div>
-                      <div>
-                        <div class="lf-title">Pomodoro imersivo</div>
-                        <div class="lf-desc">Som ambiente e zero distração</div>
-                      </div>
-                    </div>
-                    <div class="lf-item">
-                      <div class="lf-icon warning"><i class="bi bi-fire" style="color:#F59E0B; font-size:11px;"></i></div>
-                      <div>
-                        <div class="lf-title">Gamificação</div>
-                        <div class="lf-desc">Streaks, níveis e conquistas</div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- SCREEN 1 - DASHBOARD -->
 <section class="block" style="padding-top: 0;">
   <div class="container-xxl px-3 px-md-5">
     <div class="row g-5 align-items-start">
       <div class="col-12 col-lg-5">
-        <div class="screen-tag">TELA 02 / DASHBOARD</div>
+        <div class="screen-tag">TELA 01 / DASHBOARD</div>
         <h3 class="screen-title fw-medium">Painel diário centralizado.</h3>
         <p class="screen-desc">
           A porta de entrada do aplicativo apresenta todas as informações críticas do dia em um só lugar. Saudação personalizada, progresso de estudo, matérias em andamento, tarefas pendentes e o cartão de destaque do Pomodoro.
@@ -1492,7 +1338,8 @@
       </div>
 
       <div class="col-12 col-lg-7">
-        <div class="screen-mockup">
+        <a href="app/dashboard.html" class="mockup-link">
+          <div class="screen-mockup">
           <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
           <div class="mockup-frame">
             <div class="m-nav">
@@ -1637,6 +1484,7 @@
             </div>
           </div>
         </div>
+        </a>
       </div>
     </div>
   </div>
@@ -1647,7 +1495,7 @@
   <div class="container-xxl px-3 px-md-5">
     <div class="row g-5 align-items-start flex-lg-row-reverse">
       <div class="col-12 col-lg-5">
-        <div class="screen-tag">TELA 03 / TAREFAS E DISCIPLINAS</div>
+        <div class="screen-tag">TELA 02 / TAREFAS E DISCIPLINAS</div>
         <h3 class="screen-title fw-medium">Organização hierárquica completa.</h3>
         <p class="screen-desc">
           Layout sidebar + detalhes permite navegar entre disciplinas à esquerda e gerenciar tarefas em profundidade à direita. Cada tarefa suporta subtarefas, anexos, prioridade, prazo e notas rápidas.
@@ -1676,7 +1524,8 @@
       </div>
 
       <div class="col-12 col-lg-7">
-        <div class="screen-mockup">
+        <a href="app/tarefas.html" class="mockup-link">
+          <div class="screen-mockup">
           <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
           <div class="mockup-frame">
             <div class="m-nav">
@@ -1724,7 +1573,7 @@
                   <div class="tm-icon"><i class="bi bi-code-slash" style="color:#14B8A6; font-size:13px;"></i></div>
                   <div>
                     <div class="tm-title">Algoritmos</div>
-                    <div class="tm-subtitle">1º semestre · Prof. Sigismundo</div>
+                    <div class="tm-subtitle">1º semestre · Prof. Silva</div>
                   </div>
                   <button class="tm-cta"><i class="bi bi-plus"></i>Nova</button>
                 </div>
@@ -1820,6 +1669,7 @@
             </div>
           </div>
         </div>
+        </a>
       </div>
     </div>
   </div>
@@ -1830,7 +1680,7 @@
   <div class="container-xxl px-3 px-md-5">
     <div class="row g-5 align-items-start">
       <div class="col-12 col-lg-5">
-        <div class="screen-tag">TELA 04 / POMODORO IMERSIVO</div>
+        <div class="screen-tag">TELA 03 / POMODORO IMERSIVO</div>
         <h3 class="screen-title fw-medium">Modo foco que remove distrações.</h3>
         <p class="screen-desc">
           A tela de Pomodoro usa um ambiente imersivo com blobs animadas em fundo, anel de progresso circular e controles minimalistas. O usuário escolhe entre 5 sons ambientes para criar a atmosfera ideal de estudo.
@@ -1859,7 +1709,8 @@
       </div>
 
       <div class="col-12 col-lg-7">
-        <div class="screen-mockup">
+        <a href="app/pomodoro.html" class="mockup-link">
+          <div class="screen-mockup">
           <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
           <div class="mockup-frame pomo-frame">
             <div class="pomo-blob a"></div>
@@ -1928,6 +1779,7 @@
             </div>
           </div>
         </div>
+        </a>
       </div>
     </div>
   </div>
@@ -1938,7 +1790,7 @@
   <div class="container-xxl px-3 px-md-5">
     <div class="row g-5 align-items-start flex-lg-row-reverse">
       <div class="col-12 col-lg-5">
-        <div class="screen-tag">TELA 05 / AGENDA ACADÊMICA</div>
+        <div class="screen-tag">TELA 04 / AGENDA ACADÊMICA</div>
         <h3 class="screen-title fw-medium">Visão mensal com toda a rotina.</h3>
         <p class="screen-desc">
           Grid de calendário com eventos coloridos por disciplina, destacando provas e entregas críticas. Sidebar com "Hoje", próximas entregas com countdown e estatísticas do mês em números grandes.
@@ -1967,7 +1819,8 @@
       </div>
 
       <div class="col-12 col-lg-7">
-        <div class="screen-mockup">
+        <a href="app/agenda.html" class="mockup-link">
+          <div class="screen-mockup">
           <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
           <div class="mockup-frame">
             <div class="m-nav">
@@ -2124,6 +1977,7 @@
             </div>
           </div>
         </div>
+        </a>
       </div>
     </div>
   </div>
@@ -2134,7 +1988,7 @@
   <div class="container-xxl px-3 px-md-5">
     <div class="row g-5 align-items-start">
       <div class="col-12 col-lg-5">
-        <div class="screen-tag">TELA 06 / PERFIL + ESTATÍSTICAS</div>
+        <div class="screen-tag">TELA 05 / PERFIL + ESTATÍSTICAS</div>
         <h3 class="screen-title fw-medium">Seu progresso, visualmente poderoso.</h3>
         <p class="screen-desc">
           Dashboard pessoal com heatmap estilo GitHub mostrando 3 meses de atividade, conquistas desbloqueadas, gráfico de evolução de notas e notas atuais por disciplina. Tudo em um layout denso mas organizado.
@@ -2157,13 +2011,14 @@
           <div class="feature-icon"><i class="bi bi-graph-up-arrow" style="color:#14B8A6;"></i></div>
           <div class="feature-content">
             <h4>Gráfico SVG customizado</h4>
-            <p>Evolução de notas do 1º ao 3º semestre com área sombreada</p>
+            <p>Evolução de notas do 1º ao 1º semestre com área sombreada</p>
           </div>
         </div>
       </div>
 
       <div class="col-12 col-lg-7">
-        <div class="screen-mockup">
+        <a href="app/perfil.html" class="mockup-link">
+          <div class="screen-mockup">
           <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
           <div class="mockup-frame">
             <div class="m-nav">
@@ -2433,6 +2288,189 @@
             </div>
           </div>
         </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 6 - LOGIN -->
+<section class="block screen-section">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="row g-5 align-items-start flex-lg-row-reverse">
+      <div class="col-12 col-lg-5">
+        <div class="screen-tag">TELA 06 / LOGIN</div>
+        <h3 class="screen-title fw-medium">A porta de entrada do aplicativo.</h3>
+        <p class="screen-desc">
+          Layout split-screen com formulário limpo à esquerda e painel ilustrativo com prova social, mockup flutuante e feature chips à direita. Login com Google e GitHub — padrões modernos de autenticação.
+        </p>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-shield-check" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Validação visual em tempo real</h4>
+            <p>Borda teal e check verde indicam campos preenchidos corretamente</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-circle-half" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Glassmorphism moderno</h4>
+            <p>Backdrop-filter blur no mockup flutuante — técnica iOS 16+ e Windows 11</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-people" style="color:#14B8A6;"></i></div>
+          <div class="feature-content">
+            <h4>Prova social integrada</h4>
+            <p>"+2.400 estudantes focados agora" com bolinha pulsante ao vivo</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <a href="app/login.html" class="mockup-link">
+          <div class="screen-mockup">
+          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
+          <div class="mockup-frame">
+            <div class="login-wrap">
+
+              <div class="login-form">
+                <div class="login-logo">
+                  <div class="login-logo-sq"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+                  <span class="login-logo-name">FOCUS</span>
+                </div>
+
+                <div class="login-center">
+                  <div class="login-title">Bem-vindo de volta</div>
+                  <div class="login-subtitle">Continue de onde parou nos seus estudos</div>
+
+                  <div class="login-toggle">
+                    <span class="login-tab active">Entrar</span>
+                    <span class="login-tab">Cadastrar</span>
+                  </div>
+
+                  <div class="login-field">
+                    <label class="login-field-label">E-MAIL INSTITUCIONAL</label>
+                    <div class="login-input active">
+                      <i class="bi bi-envelope" style="color:#14B8A6; font-size:10px;"></i>
+                      <span class="login-input-text">pedro.sigismundo@universidade.edu</span>
+                      <i class="bi bi-check2" style="color:#14B8A6; font-size:11px;"></i>
+                    </div>
+                  </div>
+
+                  <div class="login-field">
+                    <div class="login-field-row">
+                      <label class="login-field-label">SENHA</label>
+                      <span class="login-forgot">Esqueceu?</span>
+                    </div>
+                    <div class="login-input">
+                      <i class="bi bi-lock" style="color:#94A3B8; font-size:10px;"></i>
+                      <span class="login-input-text mono">••••••••••</span>
+                      <i class="bi bi-eye" style="color:#94A3B8; font-size:10px;"></i>
+                    </div>
+                  </div>
+
+                  <div class="login-remember">
+                    <div class="login-cb"><i class="bi bi-check" style="color:#F8FAFC; font-size:8px;"></i></div>
+                    <span class="login-remember-text">Manter conectado neste dispositivo</span>
+                  </div>
+
+                  <button class="login-submit">
+                    Entrar
+                    <i class="bi bi-arrow-right"></i>
+                  </button>
+
+                  <div class="login-divider">
+                    <div class="login-div-line"></div>
+                    <span class="login-div-text">OU CONTINUE COM</span>
+                    <div class="login-div-line"></div>
+                  </div>
+
+                  <div class="login-socials">
+                    <button class="login-social-btn">
+                      <i class="bi bi-google" style="color:#4285F4;"></i>Google
+                    </button>
+                    <button class="login-social-btn">
+                      <i class="bi bi-github"></i>GitHub
+                    </button>
+                  </div>
+
+                  <p class="login-bottom">
+                    Novo no FOCUS? <span class="login-bottom-link">Criar conta grátis</span>
+                  </p>
+                </div>
+
+                <div class="login-footer">
+                  <span class="login-footer-text mono">v1.0.0</span>
+                  <span class="login-footer-text">© 2026 FOCUS</span>
+                </div>
+              </div>
+
+              <div class="login-hero">
+                <div class="login-hero-grid"></div>
+                <div class="login-hero-blob a"></div>
+                <div class="login-hero-blob b"></div>
+
+                <div class="login-hero-content">
+                  <div>
+                    <div class="login-hero-badge">
+                      <div class="pomo-chip-dot"></div>
+                      <span class="login-hero-badge-text">+2.400 estudantes focados agora</span>
+                    </div>
+                    <div class="login-hero-h">Estude com foco.<br><span class="accent">Evolua com propósito.</span></div>
+                    <div class="login-hero-desc">Organize disciplinas, controle prazos e construa hábitos de estudo consistentes em um só lugar.</div>
+                  </div>
+
+                  <div class="login-floating-mockup">
+                    <div class="lfm-top">
+                      <div class="lfm-status">
+                        <div class="lfm-dot pomo-chip-dot"></div>
+                        <span class="lfm-status-text">EM FOCO</span>
+                      </div>
+                      <span class="lfm-session">SESSÃO 3/4</span>
+                    </div>
+                    <div class="lfm-center">
+                      <div class="lfm-time">13:45</div>
+                      <div class="lfm-sub">Algoritmos · 45% concluído</div>
+                    </div>
+                    <div class="row g-2 mt-2">
+                      <div class="col-4 text-center"><p class="lfm-stat-num">7</p><p class="lfm-stat-label">dias streak</p></div>
+                      <div class="col-4 text-center"><p class="lfm-stat-num">8.4</p><p class="lfm-stat-label">média</p></div>
+                      <div class="col-4 text-center"><p class="lfm-stat-num">247</p><p class="lfm-stat-label">pomos</p></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="lf-item">
+                      <div class="lf-icon teal"><i class="bi bi-check2" style="color:#14B8A6; font-size:11px;"></i></div>
+                      <div>
+                        <div class="lf-title">Tarefas com subtarefas</div>
+                        <div class="lf-desc">Controle total do que fazer</div>
+                      </div>
+                    </div>
+                    <div class="lf-item">
+                      <div class="lf-icon blue"><i class="bi bi-clock" style="color:#3B82F6; font-size:11px;"></i></div>
+                      <div>
+                        <div class="lf-title">Pomodoro imersivo</div>
+                        <div class="lf-desc">Som ambiente e zero distração</div>
+                      </div>
+                    </div>
+                    <div class="lf-item">
+                      <div class="lf-icon warning"><i class="bi bi-fire" style="color:#F59E0B; font-size:11px;"></i></div>
+                      <div>
+                        <div class="lf-title">Gamificação</div>
+                        <div class="lf-desc">Streaks, níveis e conquistas</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        </a>
       </div>
     </div>
   </div>
@@ -2499,64 +2537,72 @@
 <section id="about" class="block screen-section">
   <div class="container-xxl px-3 px-md-5">
     <div class="row g-5 align-items-center">
-      <div class="col-12 col-lg-5">
+      <div class="col-12 col-lg-6">
         <div class="section-num">05 / SOBRE O AUTOR</div>
         <h2 class="section-title fw-medium">Pedro Henrique Sigismundo</h2>
-        <p style="font-size: 16px; color: var(--text-secondary); margin-bottom: 24px;">22 anos · 1º Semestre · Ciência da Computação</p>
-        
+        <p style="font-size: 16px; color: var(--text-secondary); margin-bottom: 24px;">22 anos · 1º semestre · Ciência da Computação</p>
+
         <p class="section-subtitle" style="margin-bottom: 20px;">
           Oi! Eu sou o Pedro Henrique Sigismundo, tenho 22 anos e estou no primeiro semestre de Ciência da Computação. Estou começando agora nessa área, mas já posso dizer que estou curtindo bastante tudo que envolve tecnologia e programação.
         </p>
-        
+
         <p class="section-subtitle" style="margin-bottom: 20px;">
           Sempre gostei de entender como as coisas funcionam, e a computação acabou despertando ainda mais essa curiosidade. Esse projeto surgiu como uma atividade da faculdade, mas também como uma ideia que eu quis tirar do papel e começar a desenvolver por conta própria.
         </p>
 
-        <p class="section-subtitle" style="margin-bottom: 24px;">
+        <p class="section-subtitle" style="margin-bottom: 32px;">
           Ainda estou no início da jornada, aprendendo bastante e explorando novas possibilidades, mas estou bem animado com tudo que ainda vem pela frente 🚀
         </p>
 
-        <div style="display: flex; gap: 12px; margin-top: 32px;">
-          <div class="lf-item">
-            <div class="lf-icon teal"><i class="bi bi-palette" style="color:#14B8A6; font-size:11px;"></i></div>
-            <div>
-              <div class="lf-title">Design & UX</div>
-              <div class="lf-desc">Apaixonado por experiência</div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-4">
+            <div class="lf-item" style="background: var(--grafite-surface); border-color: var(--grafite-card); padding: 14px;">
+              <div class="lf-icon teal" style="width: 32px; height: 32px;"><i class="bi bi-palette" style="color:#14B8A6; font-size:14px;"></i></div>
+              <div>
+                <div class="lf-title" style="font-size: 12px;">Design & UX</div>
+                <div class="lf-desc" style="font-size: 11px;">Apaixonado por experiência</div>
+              </div>
             </div>
           </div>
-          <div class="lf-item">
-            <div class="lf-icon blue"><i class="bi bi-code-square" style="color:#3B82F6; font-size:11px;"></i></div>
-            <div>
-              <div class="lf-title">Desenvolvimento</div>
-              <div class="lf-desc">Transformando ideias em código</div>
+          <div class="col-12 col-sm-4">
+            <div class="lf-item" style="background: var(--grafite-surface); border-color: var(--grafite-card); padding: 14px;">
+              <div class="lf-icon blue" style="width: 32px; height: 32px;"><i class="bi bi-code-square" style="color:#3B82F6; font-size:14px;"></i></div>
+              <div>
+                <div class="lf-title" style="font-size: 12px;">Desenvolvimento</div>
+                <div class="lf-desc" style="font-size: 11px;">Ideias em código</div>
+              </div>
             </div>
           </div>
-          <div class="lf-item">
-            <div class="lf-icon warning"><i class="bi bi-lightbulb" style="color:#F59E0B; font-size:11px;"></i></div>
-            <div>
-              <div class="lf-title">Inovação</div>
-              <div class="lf-desc">Resolvendo problemas reais</div>
+          <div class="col-12 col-sm-4">
+            <div class="lf-item" style="background: var(--grafite-surface); border-color: var(--grafite-card); padding: 14px;">
+              <div class="lf-icon warning" style="width: 32px; height: 32px;"><i class="bi bi-lightbulb" style="color:#F59E0B; font-size:14px;"></i></div>
+              <div>
+                <div class="lf-title" style="font-size: 12px;">Inovação</div>
+                <div class="lf-desc" style="font-size: 11px;">Problemas reais</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="col-12 col-lg-7">
-        <div class="screen-mockup">
-          <div class="mockup-dots"><div style="background:#EF4444;"></div><div style="background:#F59E0B;"></div><div style="background:#22C55E;"></div></div>
-          <div class="mockup-frame" style="display: flex; align-items: center; justify-content: center; min-height: 500px;">
-            <div style="text-align: center; padding: 40px;">
-              <div style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--teal-primary), var(--blue-primary)); border-radius: 20px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center;">
-                <i class="bi bi-person-fill" style="color: var(--text-primary); font-size: 60px;"></i>
-              </div>
-              <h3 class="screen-title fw-medium" style="margin-bottom: 8px;">Pedro Henrique Sigismundo</h3>
-              <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 14px;">22 anos | Ciência da Computação | 1º Semestre</p>
-              <div style="background: var(--grafite-card); border: 1px solid var(--grafite-border); border-radius: 12px; padding: 20px; text-align: left;">
-                <p style="color: var(--text-secondary); font-size: 13px; line-height: 1.6; margin: 0;">
-                  Criador do <strong style="color: var(--text-primary);">FOCUS</strong>, um projeto acadêmico que explora design systems, UI/UX e a criação de soluções digitais para estudantes universitários.
-                </p>
-              </div>
-            </div>
+      <div class="col-12 col-lg-6">
+        <div class="panel-custom h-100 text-center" style="padding: 48px 32px;">
+          <div style="width: 140px; height: 140px; background: linear-gradient(135deg, var(--teal-primary), var(--blue-primary)); border-radius: 28px; margin: 0 auto 28px; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 60px -10px rgba(13, 148, 136, 0.4);">
+            <i class="bi bi-person-fill" style="color: var(--text-primary); font-size: 70px;"></i>
+          </div>
+          <h3 class="fw-medium mb-2" style="font-size: 28px; letter-spacing: -0.5px;">Pedro H. Sigismundo</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 28px; font-size: 14px;">22 anos · 1º semestre · Ciência da Computação</p>
+
+          <div style="background: var(--grafite-base); border: 1px solid var(--grafite-border); border-radius: 12px; padding: 24px; text-align: left;">
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.7; margin: 0;">
+              Criador do <strong style="color: var(--teal-light);">FOCUS</strong>, projeto acadêmico que explora design systems, UI/UX e criação de soluções digitais para estudantes universitários. Um protótipo funcional navegável com 6 telas totalmente conectadas.
+            </p>
+          </div>
+
+          <div class="mt-4 d-flex gap-2 justify-content-center flex-wrap">
+            <a href="app/login.html" class="btn btn-teal rounded-3 px-4 py-2 text-decoration-none d-inline-flex align-items-center gap-2" style="font-size:14px;">
+              <i class="bi bi-play-fill"></i>Ver o app rodando
+            </a>
           </div>
         </div>
       </div>
@@ -2612,7 +2658,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span class="mono">© 2026 FOCUS · PROJETO ACADÊMICO</span>
+      <span class="mono">© 2026 FOCALIZE · PROJETO ACADÊMICO</span>
       <span>Ciência da Computação · Todos os direitos reservados</span>
     </div>
   </div>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOCUS — Login</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+
+<style>
+  body { min-height: 100vh; overflow: hidden; }
+
+  .login-screen {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    min-height: 100vh;
+  }
+
+  /* Coluna Esquerda — Formulário */
+  .login-form-panel {
+    padding: 48px 64px;
+    display: flex;
+    flex-direction: column;
+    background: var(--grafite-base);
+    position: relative;
+  }
+
+  .back-link {
+    position: absolute; top: 32px; left: 64px;
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 13px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .back-link:hover { color: var(--text-primary); background: var(--grafite-surface); }
+
+  .login-brand {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: auto; margin-top: 20px;
+  }
+  .login-brand-sq {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--teal-primary);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .login-brand-name { font-size: 22px; font-weight: 500; letter-spacing: -0.4px; }
+
+  .login-body {
+    max-width: 420px;
+    width: 100%;
+    margin: auto;
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .login-title {
+    font-size: 36px; font-weight: 500; letter-spacing: -1px;
+    margin-bottom: 10px; line-height: 1.1;
+  }
+  .login-subtitle {
+    color: var(--text-secondary); font-size: 15px;
+    margin-bottom: 36px; font-weight: 300;
+  }
+
+  .login-toggle {
+    background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card);
+    border-radius: 10px;
+    padding: 4px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+  .login-tab {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 7px;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .login-tab.active {
+    background: var(--teal-primary);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .form-group-custom { margin-bottom: 18px; }
+  .form-label-custom {
+    color: var(--text-secondary);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.5px;
+    display: block; margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .form-label-row { display: flex; justify-content: space-between; align-items: center; }
+  .forgot-link {
+    color: var(--teal-light); font-size: 12px;
+    text-decoration: none; font-weight: 500;
+  }
+  .forgot-link:hover { color: var(--teal-soft); }
+
+  .form-input-wrap {
+    background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    transition: all 0.2s;
+  }
+  .form-input-wrap:focus-within {
+    border-color: var(--teal-primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+  }
+  .form-input-wrap.valid { border-color: var(--teal-primary); }
+  .form-input-wrap i { font-size: 15px; }
+
+  .form-input-custom {
+    background: transparent; border: none; outline: none;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px; flex: 1; padding: 0;
+  }
+  .form-input-custom::placeholder { color: var(--text-tertiary); }
+  .form-input-custom.mono {
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 2px; font-weight: 700;
+  }
+
+  .eye-btn {
+    background: none; border: none; padding: 0;
+    color: var(--text-tertiary); cursor: pointer;
+    font-size: 15px; display: flex; align-items: center;
+  }
+  .eye-btn:hover { color: var(--text-secondary); }
+
+  .remember-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 24px; cursor: pointer;
+  }
+  .remember-cb {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--grafite-border);
+    background: var(--grafite-surface);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .remember-cb.checked {
+    background: var(--teal-primary);
+    border-color: var(--teal-primary);
+  }
+  .remember-text { color: var(--text-secondary); font-size: 13px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--teal-primary);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 15px; font-weight: 500;
+    font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+  }
+  .submit-btn:hover {
+    background: var(--teal-light);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px -10px rgba(13, 148, 136, 0.4);
+  }
+  .submit-btn:active { transform: translateY(0); }
+
+  .divider-custom {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--grafite-card); }
+  .divider-text {
+    color: var(--text-tertiary); font-size: 11px;
+    letter-spacing: 1.5px; font-weight: 500;
+  }
+
+  .socials-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-bottom: 32px;
+  }
+  .social-btn {
+    background: var(--grafite-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--grafite-card);
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 13px; font-weight: 500;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: inherit; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--grafite-card); border-color: var(--grafite-border); }
+  .social-btn i { font-size: 17px; }
+
+  .bottom-link-row {
+    text-align: center;
+    color: var(--text-secondary); font-size: 13px;
+  }
+  .bottom-link {
+    color: var(--teal-light); font-weight: 500;
+    text-decoration: none;
+  }
+  .bottom-link:hover { color: var(--teal-soft); }
+
+  .login-footer-row {
+    display: flex; justify-content: space-between;
+    color: var(--text-tertiary); font-size: 11px;
+    padding-top: 32px;
+  }
+  .login-footer-row .mono { font-family: 'Space Mono', monospace; }
+
+  /* Coluna Direita — Hero */
+  .login-hero-panel {
+    position: relative;
+    background: linear-gradient(135deg, var(--grafite-base) 0%, var(--teal-dark) 60%, var(--teal-primary) 100%);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    padding: 64px;
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(60px); pointer-events: none;
+  }
+  .hero-blob.a {
+    top: -100px; right: -80px;
+    width: 400px; height: 400px;
+    background: var(--teal-light); opacity: 0.55;
+    animation: drift1 16s ease-in-out infinite;
+  }
+  .hero-blob.b {
+    bottom: -120px; left: -60px;
+    width: 450px; height: 450px;
+    background: var(--blue-primary); opacity: 0.45;
+    animation: drift2 20s ease-in-out infinite;
+  }
+  .hero-blob.c {
+    top: 40%; left: 30%;
+    width: 220px; height: 220px;
+    background: var(--teal-primary); opacity: 0.3;
+    animation: drift3 14s ease-in-out infinite;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.05;
+    pointer-events: none;
+    background-image: linear-gradient(var(--text-primary) 0.5px, transparent 0.5px), linear-gradient(90deg, var(--text-primary) 0.5px, transparent 0.5px);
+    background-size: 40px 40px;
+  }
+
+  .hero-panel-content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .social-proof-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 16px; border-radius: 20px;
+    backdrop-filter: blur(10px);
+    width: fit-content;
+    margin-bottom: 32px;
+  }
+  .social-proof-badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal-light);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .social-proof-text {
+    color: var(--teal-soft); font-size: 12px;
+    font-weight: 500; letter-spacing: 0.3px;
+  }
+
+  .hero-headline {
+    color: var(--text-primary);
+    font-size: 48px; font-weight: 500;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero-headline .accent { color: var(--teal-soft); }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.7); font-size: 16px;
+    line-height: 1.6; max-width: 440px; font-weight: 300;
+  }
+
+  .floating-mockup {
+    background: rgba(15, 20, 25, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 320px;
+    margin: 48px auto;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.5);
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+  }
+  .fm-header {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 16px;
+  }
+  .fm-status { display: flex; align-items: center; gap: 7px; }
+  .fm-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--teal-light);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .fm-status-text {
+    color: var(--teal-soft); font-size: 11px;
+    font-weight: 600; letter-spacing: 0.5px;
+  }
+  .fm-session {
+    color: var(--text-primary); font-size: 11px;
+    font-weight: 700; font-family: 'Space Mono', monospace;
+  }
+  .fm-center {
+    text-align: center; padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .fm-time {
+    color: var(--text-primary); font-size: 48px;
+    font-weight: 700; font-family: 'Space Mono', monospace;
+    letter-spacing: 2px; line-height: 1;
+  }
+  .fm-sub {
+    color: rgba(255,255,255,0.55); font-size: 12px;
+    margin-top: 8px;
+  }
+  .fm-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-top: 16px;
+  }
+  .fm-stat { text-align: center; }
+  .fm-stat-num {
+    color: var(--teal-light); font-size: 18px;
+    font-weight: 700; font-family: 'Space Mono', monospace;
+    margin: 0;
+  }
+  .fm-stat-label {
+    color: rgba(255,255,255,0.5); font-size: 10px;
+    margin: 0;
+  }
+
+  .features-row { display: flex; flex-direction: column; gap: 10px; }
+  .feature-chip {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 12px 16px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+  }
+  .feature-chip-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .feature-chip-icon.teal { background: rgba(13, 148, 136, 0.35); }
+  .feature-chip-icon.blue { background: rgba(37, 99, 235, 0.35); }
+  .feature-chip-icon.warning { background: rgba(245, 158, 11, 0.35); }
+  .feature-chip-title {
+    color: var(--text-primary); font-size: 13px;
+    font-weight: 500;
+  }
+  .feature-chip-desc {
+    color: rgba(255,255,255,0.55); font-size: 11px;
+    margin-top: 2px;
+  }
+
+  /* Loading state */
+  .submit-btn.loading { pointer-events: none; opacity: 0.7; }
+  .submit-btn .spinner {
+    display: none;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: var(--text-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .submit-btn.loading .spinner { display: inline-block; }
+  .submit-btn.loading .btn-text { display: none; }
+  .submit-btn.loading .btn-icon { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Responsive */
+  @media (max-width: 991.98px) {
+    body { overflow: auto; }
+    .login-screen { grid-template-columns: 1fr; min-height: auto; }
+    .login-hero-panel { min-height: 400px; padding: 40px 32px; order: 2; }
+    .login-form-panel { padding: 32px; order: 1; }
+    .back-link { top: 24px; left: 32px; }
+    .hero-headline { font-size: 36px; }
+    .floating-mockup { margin: 32px auto; }
+  }
+  @media (max-width: 575.98px) {
+    .login-form-panel { padding: 24px; }
+    .login-hero-panel { padding: 32px 24px; }
+    .back-link { left: 24px; top: 20px; }
+    .login-title { font-size: 28px; }
+    .hero-headline { font-size: 30px; }
+    .login-brand { margin-top: 48px; }
+    .socials-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-screen">
+
+  <!-- COLUNA ESQUERDA — Formulário -->
+  <div class="login-form-panel">
+    <a href="../index.html" class="back-link">
+      <i class="bi bi-arrow-left"></i>Voltar para o site
+    </a>
+
+    <div class="login-brand">
+      <div class="login-brand-sq">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <span class="login-brand-name">FOCUS</span>
+    </div>
+
+    <div class="login-body">
+      <h1 class="login-title">Bem-vindo de volta</h1>
+      <p class="login-subtitle">Continue de onde parou nos seus estudos.</p>
+
+      <!-- Tabs Entrar/Cadastrar -->
+      <div class="login-toggle">
+        <div class="login-tab active" onclick="switchTab('login', this)">Entrar</div>
+        <div class="login-tab" onclick="switchTab('signup', this)">Cadastrar</div>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <!-- Nome (aparece só em signup) -->
+        <div class="form-group-custom" id="nameGroup" style="display: none;">
+          <label class="form-label-custom">NOME COMPLETO</label>
+          <div class="form-input-wrap">
+            <i class="bi bi-person" style="color: var(--text-tertiary);"></i>
+            <input type="text" class="form-input-custom" placeholder="Seu nome completo">
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group-custom">
+          <label class="form-label-custom">E-MAIL INSTITUCIONAL</label>
+          <div class="form-input-wrap valid" id="emailWrap">
+            <i class="bi bi-envelope" style="color: var(--teal-light);"></i>
+            <input type="email" class="form-input-custom" value="pedro.sigismundo@universidade.edu" id="emailInput">
+            <i class="bi bi-check2-circle" style="color: var(--teal-light);" id="emailCheck"></i>
+          </div>
+        </div>
+
+        <!-- Senha -->
+        <div class="form-group-custom">
+          <div class="form-label-row">
+            <label class="form-label-custom">SENHA</label>
+            <a href="#" class="forgot-link">Esqueceu?</a>
+          </div>
+          <div class="form-input-wrap">
+            <i class="bi bi-lock" style="color: var(--text-tertiary);"></i>
+            <input type="password" class="form-input-custom mono" value="••••••••••" id="passwordInput">
+            <button type="button" class="eye-btn" onclick="togglePassword()">
+              <i class="bi bi-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Manter conectado -->
+        <div class="remember-row" onclick="toggleRemember(this)">
+          <div class="remember-cb checked" id="rememberCb">
+            <i class="bi bi-check" style="color: var(--text-primary); font-size: 12px;"></i>
+          </div>
+          <span class="remember-text">Manter conectado neste dispositivo</span>
+        </div>
+
+        <!-- Botão Entrar -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-text">Entrar</span>
+          <i class="bi bi-arrow-right btn-icon"></i>
+          <span class="spinner"></span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider-custom">
+        <div class="divider-line"></div>
+        <span class="divider-text">OU CONTINUE COM</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Social logins -->
+      <div class="socials-row">
+        <button class="social-btn" onclick="socialLogin('google')">
+          <i class="bi bi-google" style="color: #4285F4;"></i>Google
+        </button>
+        <button class="social-btn" onclick="socialLogin('github')">
+          <i class="bi bi-github"></i>GitHub
+        </button>
+      </div>
+
+      <!-- Link para cadastro -->
+      <div class="bottom-link-row" id="bottomLink">
+        Novo no FOCUS? <a href="#" class="bottom-link" onclick="switchTab('signup', document.querySelectorAll('.login-tab')[1]); return false;">Criar conta grátis</a>
+      </div>
+    </div>
+
+    <div class="login-footer-row">
+      <span class="mono">v1.0.0</span>
+      <span>© 2026 FOCUS</span>
+    </div>
+  </div>
+
+  <!-- COLUNA DIREITA — Hero -->
+  <div class="login-hero-panel">
+    <div class="hero-grid"></div>
+    <div class="hero-blob a"></div>
+    <div class="hero-blob b"></div>
+    <div class="hero-blob c"></div>
+
+    <div class="hero-panel-content">
+      <div>
+        <div class="social-proof-badge">
+          <div class="social-proof-badge-dot"></div>
+          <span class="social-proof-text">+2.400 estudantes focados agora</span>
+        </div>
+        <h2 class="hero-headline">
+          Estude com foco.<br>
+          <span class="accent">Evolua com propósito.</span>
+        </h2>
+        <p class="hero-desc">
+          Organize suas disciplinas, controle prazos e construa hábitos de estudo consistentes em um só lugar.
+        </p>
+      </div>
+
+      <!-- Mockup flutuante Pomodoro -->
+      <div class="floating-mockup">
+        <div class="fm-header">
+          <div class="fm-status">
+            <div class="fm-dot"></div>
+            <span class="fm-status-text">EM FOCO</span>
+          </div>
+          <span class="fm-session">SESSÃO 3/4</span>
+        </div>
+        <div class="fm-center">
+          <div class="fm-time" id="previewTime">13:45</div>
+          <div class="fm-sub">Algoritmos · 45% concluído</div>
+        </div>
+        <div class="fm-stats">
+          <div class="fm-stat">
+            <p class="fm-stat-num">7</p>
+            <p class="fm-stat-label">dias streak</p>
+          </div>
+          <div class="fm-stat">
+            <p class="fm-stat-num">8.4</p>
+            <p class="fm-stat-label">média</p>
+          </div>
+          <div class="fm-stat">
+            <p class="fm-stat-num">247</p>
+            <p class="fm-stat-label">pomodoros</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature chips -->
+      <div class="features-row">
+        <div class="feature-chip">
+          <div class="feature-chip-icon teal">
+            <i class="bi bi-check2-square" style="color: var(--teal-light); font-size: 14px;"></i>
+          </div>
+          <div>
+            <div class="feature-chip-title">Tarefas com subtarefas e anexos</div>
+            <div class="feature-chip-desc">Controle total do que precisa ser feito</div>
+          </div>
+        </div>
+        <div class="feature-chip">
+          <div class="feature-chip-icon blue">
+            <i class="bi bi-clock" style="color: var(--blue-light); font-size: 14px;"></i>
+          </div>
+          <div>
+            <div class="feature-chip-title">Pomodoro com modo foco imersivo</div>
+            <div class="feature-chip-desc">Som ambiente e tela distração zero</div>
+          </div>
+        </div>
+        <div class="feature-chip">
+          <div class="feature-chip-icon warning">
+            <i class="bi bi-fire" style="color: var(--warning); font-size: 14px;"></i>
+          </div>
+          <div>
+            <div class="feature-chip-title">Gamificação com streaks e níveis</div>
+            <div class="feature-chip-desc">Transforme estudo em progresso visível</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Toggle entre tabs
+  function switchTab(tab, element) {
+    document.querySelectorAll('.login-tab').forEach(el => el.classList.remove('active'));
+    element.classList.add('active');
+
+    const nameGroup = document.getElementById('nameGroup');
+    const submitBtn = document.getElementById('submitBtn');
+    const bottomLink = document.getElementById('bottomLink');
+    const title = document.querySelector('.login-title');
+    const subtitle = document.querySelector('.login-subtitle');
+
+    if (tab === 'signup') {
+      nameGroup.style.display = 'block';
+      submitBtn.querySelector('.btn-text').textContent = 'Criar conta grátis';
+      bottomLink.innerHTML = 'Já tem uma conta? <a href="#" class="bottom-link" onclick="switchTab(\'login\', document.querySelectorAll(\'.login-tab\')[0]); return false;">Entrar</a>';
+      title.textContent = 'Crie sua conta';
+      subtitle.textContent = 'Comece sua jornada de estudo com foco.';
+    } else {
+      nameGroup.style.display = 'none';
+      submitBtn.querySelector('.btn-text').textContent = 'Entrar';
+      bottomLink.innerHTML = 'Novo no FOCUS? <a href="#" class="bottom-link" onclick="switchTab(\'signup\', document.querySelectorAll(\'.login-tab\')[1]); return false;">Criar conta grátis</a>';
+      title.textContent = 'Bem-vindo de volta';
+      subtitle.textContent = 'Continue de onde parou nos seus estudos.';
+    }
+  }
+
+  // Toggle senha visível
+  function togglePassword() {
+    const input = document.getElementById('passwordInput');
+    const icon = document.getElementById('eyeIcon');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.className = 'bi bi-eye-slash';
+    } else {
+      input.type = 'password';
+      icon.className = 'bi bi-eye';
+    }
+  }
+
+  // Toggle remember
+  function toggleRemember(el) {
+    const cb = document.getElementById('rememberCb');
+    cb.classList.toggle('checked');
+    if (!cb.classList.contains('checked')) {
+      cb.innerHTML = '';
+    } else {
+      cb.innerHTML = '<i class="bi bi-check" style="color: var(--text-primary); font-size: 12px;"></i>';
+    }
+  }
+
+  // Handle login
+  function handleLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+
+    // Simula chamada ao backend
+    setTimeout(() => {
+      window.location.href = 'dashboard.html';
+    }, 1200);
+  }
+
+  // Social login
+  function socialLogin(provider) {
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    setTimeout(() => {
+      window.location.href = 'dashboard.html';
+    }, 1000);
+  }
+
+  // Validação ao digitar no email
+  const emailInput = document.getElementById('emailInput');
+  const emailWrap = document.getElementById('emailWrap');
+  const emailCheck = document.getElementById('emailCheck');
+
+  emailInput.addEventListener('input', function() {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (emailRegex.test(this.value)) {
+      emailWrap.classList.add('valid');
+      emailCheck.style.display = 'inline-block';
+    } else {
+      emailWrap.classList.remove('valid');
+      emailCheck.style.display = 'none';
+    }
+  });
+
+  // Timer do mockup flutuante (decorativo)
+  let minutes = 13, seconds = 45;
+  setInterval(() => {
+    if (seconds > 0) {
+      seconds--;
+    } else if (minutes > 0) {
+      minutes--;
+      seconds = 59;
+    }
+    const pad = n => n.toString().padStart(2, '0');
+    const el = document.getElementById('previewTime');
+    if (el) el.textContent = `${pad(minutes)}:${pad(seconds)}`;
+  }, 1000);
+</script>
+
+</body>
+</html>

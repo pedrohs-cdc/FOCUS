@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOCUS — Agenda</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+
+<style>
+  .agenda-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+  }
+
+  /* Header da agenda */
+  .agenda-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px; flex-wrap: wrap; gap: 16px;
+  }
+  .agenda-title-block h1 {
+    color: var(--text-primary); font-size: 28px;
+    font-weight: 500; letter-spacing: -0.5px; margin: 0 0 8px;
+  }
+  .month-nav {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .month-nav-btn {
+    background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card);
+    color: var(--text-primary);
+    border-radius: 8px;
+    width: 32px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .month-nav-btn:hover { background: var(--grafite-card); border-color: var(--grafite-border); }
+  .month-label-big {
+    color: var(--text-primary); font-size: 16px;
+    font-weight: 700; font-family: 'Space Mono', monospace;
+    min-width: 120px; text-align: center;
+  }
+  .today-btn-big {
+    background: rgba(13, 148, 136, 0.15);
+    color: var(--teal-light);
+    border: 1px solid rgba(13, 148, 136, 0.3);
+    border-radius: 8px;
+    padding: 6px 14px; font-size: 13px;
+    font-weight: 500; font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .today-btn-big:hover { background: rgba(13, 148, 136, 0.25); }
+
+  .agenda-toolbar {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .view-toggle {
+    background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card);
+    border-radius: 10px;
+    padding: 3px;
+    display: flex;
+  }
+  .view-btn {
+    color: var(--text-secondary); font-size: 12px;
+    padding: 6px 12px; cursor: pointer;
+    border-radius: 7px;
+    transition: all 0.15s;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+  }
+  .view-btn.active {
+    background: var(--teal-primary); color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* Calendar */
+  .calendar-box {
+    background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card);
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  .calendar-days-row {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 6px; margin-bottom: 8px;
+  }
+  .calendar-day-label {
+    text-align: center; padding: 6px 0;
+    color: var(--text-secondary); font-size: 11px;
+    letter-spacing: 1px; font-weight: 600;
+  }
+
+  .calendar-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .calendar-cell {
+    background: var(--grafite-base);
+    border: 1px solid var(--grafite-card);
+    border-radius: 8px;
+    padding: 8px 10px;
+    min-height: 88px;
+    display: flex; flex-direction: column;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .calendar-cell:hover {
+    border-color: var(--grafite-border);
+    transform: translateY(-1px);
+  }
+  .calendar-cell.muted {
+    background: transparent; border-color: transparent;
+    opacity: 0.35; cursor: default;
+  }
+  .calendar-cell.today {
+    background: linear-gradient(135deg, var(--teal-primary) 0%, var(--teal-dark) 100%);
+    border-color: var(--teal-light);
+    box-shadow: 0 10px 30px -10px rgba(13, 148, 136, 0.4);
+  }
+  .calendar-cell.has-exam {
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+  .calendar-cell.has-delivery {
+    border-color: rgba(59, 130, 246, 0.4);
+  }
+
+  .cell-day-num {
+    color: var(--text-primary);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .cell-day-num.muted { color: var(--text-tertiary); }
+  .cell-today .cell-day-num { color: var(--text-primary); font-weight: 700; }
+
+  .cell-events {
+    display: flex; flex-direction: column; gap: 3px;
+    margin-top: 2px;
+  }
+  .cell-dots { display: flex; gap: 3px; }
+  .cell-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+  .cell-chip {
+    display: block;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 9px; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cell-chip-blue { background: rgba(59, 130, 246, 0.2); color: #93C5FD; border-left: 2px solid var(--blue-light); }
+  .cell-chip-danger { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border-left: 2px solid var(--danger); }
+  .cell-chip-purple { background: rgba(168, 85, 247, 0.2); color: #D8B4FE; border-left: 2px solid var(--purple); }
+  .cell-chip-pink { background: rgba(236, 72, 153, 0.2); color: #F9A8D4; border-left: 2px solid var(--pink); }
+  .cell-chip-white { background: rgba(255,255,255,0.15); color: var(--text-primary); padding: 2px 6px; font-weight: 600; }
+
+  /* Legend */
+  .calendar-legend {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 12px 20px;
+    margin-top: 18px;
+    padding: 12px 16px;
+    background: var(--grafite-base);
+    border: 1px solid var(--grafite-card);
+    border-radius: 10px;
+  }
+  .legend-label-big {
+    color: var(--text-tertiary); font-size: 10px;
+    letter-spacing: 1.5px; font-weight: 600;
+  }
+  .legend-dot-big {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block; margin-right: 6px;
+  }
+  .legend-name-big {
+    color: var(--text-primary); font-size: 12px;
+  }
+
+  /* Sidebar direita */
+  .agenda-sidebar {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .sidebar-card {
+    background: var(--grafite-surface);
+    border: 1px solid var(--grafite-card);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .today-hero-card {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-primary) 100%);
+    position: relative; overflow: hidden;
+  }
+  .today-hero-card::before {
+    content: ""; position: absolute;
+    top: -50%; right: -20%;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%; filter: blur(30px);
+  }
+
+  .card-title-sb {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .card-title-sb-left {
+    color: var(--text-primary); font-size: 12px;
+    letter-spacing: 1.5px; font-weight: 600;
+    position: relative;
+  }
+  .today-hero-card .card-title-sb-left { color: var(--teal-soft); }
+  .card-title-sb-right {
+    color: var(--text-primary); font-size: 12px;
+    font-family: 'Space Mono', monospace; font-weight: 700;
+    position: relative;
+  }
+
+  .today-events-list {
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative;
+  }
+  .today-event-item {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .today-event-time {
+    color: var(--teal-soft); font-size: 11px;
+    font-family: 'Space Mono', monospace; font-weight: 700;
+    min-width: 44px;
+  }
+  .today-event-name {
+    color: var(--text-primary); font-size: 13px;
+    font-weight: 500;
+  }
+
+  .upcoming-item {
+    padding: 10px 0 10px 14px;
+    border-left: 3px solid;
+  }
+  .upcoming-item.blue { border-left-color: var(--blue-light); }
+  .upcoming-item.danger { border-left-color: var(--danger); }
+  .upcoming-item.purple { border-left-color: var(--purple); }
+  .upcoming-name {
+    color: var(--text-primary); font-size: 13px;
+    font-weight: 500; margin-bottom: 3px;
+  }
+  .upcoming-meta {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .upcoming-days {
+    font-size: 10px; font-family: 'Space Mono', monospace;
+    font-weight: 700; letter-spacing: 0.5px;
+  }
+  .upcoming-days.danger { color: var(--danger); }
+  .upcoming-days.warning { color: var(--warning); }
+  .upcoming-days.muted { color: var(--text-secondary); }
+  .upcoming-date {
+    color: var(--text-tertiary); font-size: 10px;
+  }
+
+  .month-stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .month-stat-item {
+    padding: 10px;
+    background: var(--grafite-base);
+    border: 1px solid var(--grafite-card);
+    border-radius: 8px;
+    text-align: center;
+  }
+  .month-stat-num {
+    font-size: 22px; font-weight: 700;
+    font-family: 'Space Mono', monospace; margin: 0;
+    line-height: 1;
+  }
+  .month-stat-label {
+    color: var(--text-secondary); font-size: 10px;
+    margin-top: 4px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1199.98px) {
+    .agenda-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767.98px) {
+    .agenda-header { flex-direction: column; align-items: flex-start; }
+    .agenda-toolbar { width: 100%; }
+    .calendar-cell { min-height: 64px; padding: 6px; }
+    .cell-day-num { font-size: 11px; }
+    .cell-chip { display: none; }
+    .calendar-box { padding: 14px; }
+    .view-toggle .view-btn { padding: 5px 10px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="app-navbar">
+  <div class="container-xxl px-3 px-md-5">
+    <a href="dashboard.html" class="app-brand">
+      <div class="app-brand-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <span class="app-brand-name">FOCUS</span>
+    </a>
+
+    <div class="app-nav-links">
+      <a href="dashboard.html" class="app-nav-link"><i class="bi bi-house-door"></i><span class="label">Início</span></a>
+      <a href="tarefas.html" class="app-nav-link"><i class="bi bi-check2-square"></i><span class="label">Tarefas</span></a>
+      <a href="pomodoro.html" class="app-nav-link"><i class="bi bi-clock"></i><span class="label">Pomodoro</span></a>
+      <a href="agenda.html" class="app-nav-link active"><i class="bi bi-calendar3"></i><span class="label">Agenda</span></a>
+      <a href="perfil.html" class="app-nav-link"><i class="bi bi-person"></i><span class="label">Perfil</span></a>
+    </div>
+
+    <div class="app-nav-right">
+      <div class="app-streak">
+        <i class="bi bi-fire" style="color: var(--warning); font-size: 13px;"></i>
+        <span class="app-streak-num">7</span>
+      </div>
+      <a href="perfil.html" class="app-avatar">PS</a>
+    </div>
+  </div>
+</nav>
+
+<main class="app-main">
+  <div class="container-xxl px-3 px-md-5 py-4">
+
+    <!-- Header -->
+    <div class="agenda-header">
+      <div class="agenda-title-block">
+        <h1>Agenda acadêmica</h1>
+        <div class="month-nav">
+          <button class="month-nav-btn"><i class="bi bi-chevron-left" style="font-size: 12px;"></i></button>
+          <span class="month-label-big">Abril 2026</span>
+          <button class="month-nav-btn"><i class="bi bi-chevron-right" style="font-size: 12px;"></i></button>
+          <button class="today-btn-big">Hoje</button>
+        </div>
+      </div>
+
+      <div class="agenda-toolbar">
+        <div class="view-toggle">
+          <button class="view-btn active">Mês</button>
+          <button class="view-btn">Semana</button>
+          <button class="view-btn">Dia</button>
+        </div>
+        <button class="btn-teal-app">
+          <i class="bi bi-plus-lg"></i>Novo evento
+        </button>
+      </div>
+    </div>
+
+    <!-- Layout principal -->
+    <div class="agenda-layout">
+
+      <!-- Calendar box -->
+      <div>
+        <div class="calendar-box">
+          <div class="calendar-days-row">
+            <div class="calendar-day-label">DOM</div>
+            <div class="calendar-day-label">SEG</div>
+            <div class="calendar-day-label">TER</div>
+            <div class="calendar-day-label">QUA</div>
+            <div class="calendar-day-label">QUI</div>
+            <div class="calendar-day-label">SEX</div>
+            <div class="calendar-day-label">SÁB</div>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid">
+            <!-- preenchido via JS -->
+          </div>
+        </div>
+
+        <!-- Legenda -->
+        <div class="calendar-legend">
+          <span class="legend-label-big">LEGENDA</span>
+          <div><span class="legend-dot-big" style="background: var(--teal-light);"></span><span class="legend-name-big">Algoritmos</span></div>
+          <div><span class="legend-dot-big" style="background: var(--blue-light);"></span><span class="legend-name-big">Banco de Dados</span></div>
+          <div><span class="legend-dot-big" style="background: var(--warning);"></span><span class="legend-name-big">Discreta</span></div>
+          <div><span class="legend-dot-big" style="background: var(--purple);"></span><span class="legend-name-big">Eng. Software</span></div>
+          <div><span class="legend-dot-big" style="background: var(--pink);"></span><span class="legend-name-big">Inglês</span></div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="agenda-sidebar">
+
+        <div class="sidebar-card today-hero-card">
+          <div class="card-title-sb">
+            <span class="card-title-sb-left">HOJE</span>
+            <span class="card-title-sb-right">20 ABR · SEG</span>
+          </div>
+          <div class="today-events-list">
+            <div class="today-event-item">
+              <span class="today-event-time">10:00</span>
+              <span class="today-event-name">Eng. Software</span>
+            </div>
+            <div class="today-event-item">
+              <span class="today-event-time">15:00</span>
+              <span class="today-event-name">Estudo BD (3h)</span>
+            </div>
+            <div class="today-event-item">
+              <span class="today-event-time">19:00</span>
+              <span class="today-event-name">Pomodoro Algoritmos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="card-title-sb">
+            <span class="card-title-sb-left" style="color: var(--text-secondary);">PRÓXIMAS ENTREGAS</span>
+          </div>
+
+          <div class="upcoming-item blue">
+            <div class="upcoming-name">Relatório de Ordenação</div>
+            <div class="upcoming-meta">
+              <span class="upcoming-days danger">EM 2 DIAS</span>
+              <span class="upcoming-date">· 22 abr</span>
+            </div>
+          </div>
+
+          <div class="upcoming-item danger" style="margin-top: 12px;">
+            <div class="upcoming-name">Prova de Algoritmos</div>
+            <div class="upcoming-meta">
+              <span class="upcoming-days warning">EM 4 DIAS</span>
+              <span class="upcoming-date">· 24 abr</span>
+            </div>
+          </div>
+
+          <div class="upcoming-item purple" style="margin-top: 12px;">
+            <div class="upcoming-name">Entrega Eng. Software</div>
+            <div class="upcoming-meta">
+              <span class="upcoming-days muted">EM 10 DIAS</span>
+              <span class="upcoming-date">· 30 abr</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="card-title-sb">
+            <span class="card-title-sb-left" style="color: var(--text-secondary);">ESTE MÊS</span>
+          </div>
+          <div class="month-stats-grid">
+            <div class="month-stat-item">
+              <p class="month-stat-num" style="color: var(--teal-light);">24</p>
+              <p class="month-stat-label">Aulas</p>
+            </div>
+            <div class="month-stat-item">
+              <p class="month-stat-num" style="color: var(--warning);">3</p>
+              <p class="month-stat-label">Provas</p>
+            </div>
+            <div class="month-stat-item">
+              <p class="month-stat-num" style="color: var(--blue-light);">5</p>
+              <p class="month-stat-label">Entregas</p>
+            </div>
+            <div class="month-stat-item">
+              <p class="month-stat-num" style="color: var(--purple);">12h</p>
+              <p class="month-stat-label">Estudadas</p>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+  <div style="height: 60px;"></div>
+</main>
+
+<script>
+  // Dados dos eventos do mês
+  const eventsMap = {
+    1: { dots: ['blue'] },
+    2: { dots: ['teal', 'purple'] },
+    3: { dots: ['warning'] },
+    6: { dots: ['purple'] },
+    7: { dots: ['teal'] },
+    8: { dots: ['blue'] },
+    9: { dots: ['teal', 'purple'] },
+    10: { dots: ['warning'] },
+    13: { dots: ['purple'] },
+    14: { dots: ['teal'] },
+    15: { dots: ['blue'] },
+    16: { dots: ['teal'] },
+    17: { chip: { type: 'pink', label: 'Inglês' } },
+    20: { today: true, chip: { type: 'white', label: 'Eng Soft · 10h' } },
+    21: { dots: ['teal'] },
+    22: { hasDelivery: true, chip: { type: 'blue', label: 'Entrega BD' } },
+    23: { dots: ['teal'] },
+    24: { hasExam: true, chip: { type: 'danger', label: 'PROVA Alg' } },
+    27: { dots: ['purple'] },
+    28: { dots: ['teal'] },
+    29: { dots: ['blue'] },
+    30: { chip: { type: 'purple', label: 'Eng Soft' } }
+  };
+
+  const grid = document.getElementById('calendarGrid');
+
+  // Abril 2026 começa na quarta-feira (1 de abril = quarta)
+  // Então precisamos de 3 células vazias antes (dom, seg, ter de março)
+  const prevMonthDays = [29, 30, 31];
+  const daysInApril = 30;
+  const totalCells = 35; // 5 semanas
+
+  // Células do mês anterior (muted)
+  prevMonthDays.forEach(day => {
+    const cell = document.createElement('div');
+    cell.className = 'calendar-cell muted';
+    cell.innerHTML = `<div class="cell-day-num muted">${day}</div>`;
+    grid.appendChild(cell);
+  });
+
+  // Células de abril
+  for (let day = 1; day <= daysInApril; day++) {
+    const cell = document.createElement('div');
+    const event = eventsMap[day] || {};
+
+    let cellClasses = 'calendar-cell';
+    if (event.today) cellClasses += ' today';
+    if (event.hasExam) cellClasses += ' has-exam';
+    if (event.hasDelivery) cellClasses += ' has-delivery';
+    cell.className = cellClasses;
+
+    let content = `<div class="cell-day-num">${day}</div>`;
+    content += '<div class="cell-events">';
+
+    if (event.dots && event.dots.length) {
+      content += '<div class="cell-dots">';
+      event.dots.forEach(d => {
+        const colorMap = {
+          'teal': 'var(--teal-light)',
+          'blue': 'var(--blue-light)',
+          'warning': 'var(--warning)',
+          'purple': 'var(--purple)',
+          'pink': 'var(--pink)'
+        };
+        content += `<span class="cell-dot" style="background: ${colorMap[d]};"></span>`;
+      });
+      content += '</div>';
+    }
+
+    if (event.chip) {
+      content += `<span class="cell-chip cell-chip-${event.chip.type}">${event.chip.label}</span>`;
+    }
+
+    content += '</div>';
+    cell.innerHTML = content;
+    grid.appendChild(cell);
+  }
+
+  // Preencher células restantes (maio)
+  const usedCells = prevMonthDays.length + daysInApril;
+  const remaining = 35 - usedCells;
+  for (let i = 1; i <= remaining; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'calendar-cell muted';
+    cell.innerHTML = `<div class="cell-day-num muted">${i}</div>`;
+    grid.appendChild(cell);
+  }
+
+  // Toggle view
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOCUS — Pomodoro</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+
+<style>
+  body {
+    background: #070A0D;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Fundo imersivo com blobs */
+  .pomo-background {
+    position: fixed; inset: 0; overflow: hidden; z-index: 0;
+    pointer-events: none;
+  }
+  .pomo-blob-lg {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px);
+  }
+  .pomo-blob-lg.a {
+    top: -200px; left: -150px;
+    width: 600px; height: 600px;
+    background: var(--teal-primary); opacity: 0.45;
+    animation: drift1 16s ease-in-out infinite;
+  }
+  .pomo-blob-lg.b {
+    bottom: -200px; right: -150px;
+    width: 700px; height: 700px;
+    background: var(--blue-primary); opacity: 0.4;
+    animation: drift2 20s ease-in-out infinite;
+  }
+  .pomo-blob-lg.c {
+    top: 30%; left: 40%;
+    width: 400px; height: 400px;
+    background: var(--teal-light); opacity: 0.2;
+    animation: drift3 13s ease-in-out infinite;
+  }
+
+  /* Top bar minimalista */
+  .pomo-topbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 10;
+    padding: 20px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(10px);
+  }
+  .pomo-back-link {
+    background: rgba(26, 31, 38, 0.6);
+    color: var(--text-secondary);
+    border: 1px solid var(--grafite-card);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+  }
+  .pomo-back-link:hover {
+    background: var(--grafite-surface);
+    color: var(--text-primary);
+  }
+  .pomo-topbar-right {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .pomo-session-counter {
+    color: var(--text-secondary); font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700; letter-spacing: 1px;
+  }
+
+  /* Container central */
+  .pomo-container {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 100px 20px 20px;
+  }
+
+  /* Chip da matéria */
+  .subject-chip-pomo {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(13, 148, 136, 0.15);
+    border: 1px solid rgba(13, 148, 136, 0.35);
+    padding: 8px 18px;
+    border-radius: 24px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(10px);
+  }
+  .subject-chip-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal-light);
+    animation: pulse 2.5s ease-in-out infinite;
+    box-shadow: 0 0 12px var(--teal-light);
+  }
+  .subject-chip-text {
+    color: var(--teal-soft); font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* Timer circular */
+  .timer-ring {
+    position: relative;
+    width: 380px; height: 380px;
+    margin-bottom: 32px;
+  }
+  .timer-ring svg {
+    width: 100%; height: 100%;
+    transform: rotate(-90deg);
+  }
+  .timer-ring-bg {
+    fill: none; stroke: var(--grafite-surface);
+    stroke-width: 6;
+  }
+  .timer-ring-progress {
+    fill: none; stroke: url(#timerGrad);
+    stroke-width: 8; stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+    filter: drop-shadow(0 0 8px rgba(20, 184, 166, 0.5));
+  }
+  .timer-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .timer-value {
+    color: var(--text-primary); font-size: 96px;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 3px; line-height: 1;
+    text-shadow: 0 0 30px rgba(20, 184, 166, 0.3);
+  }
+  .timer-label {
+    color: var(--text-secondary); font-size: 12px;
+    letter-spacing: 3px; font-weight: 500;
+    margin-top: 16px;
+  }
+
+  /* Status */
+  .pomo-status {
+    text-align: center; margin-bottom: 32px;
+  }
+  .pomo-status-line1 {
+    color: var(--text-primary); font-size: 16px;
+    font-weight: 500; margin-bottom: 4px;
+  }
+  .pomo-status-line2 {
+    color: var(--text-tertiary); font-size: 13px;
+  }
+
+  /* Controles */
+  .pomo-controls-full {
+    display: flex; gap: 16px; align-items: center;
+    margin-bottom: 56px;
+  }
+  .pomo-ctrl-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(26, 31, 38, 0.6);
+    border: 1px solid var(--grafite-border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+  }
+  .pomo-ctrl-btn:hover {
+    background: var(--grafite-surface);
+    transform: scale(1.05);
+  }
+  .pomo-ctrl-btn i { color: var(--text-primary); font-size: 18px; }
+
+  .pomo-ctrl-main {
+    background: var(--text-primary);
+    color: var(--grafite-base);
+    border: none;
+    border-radius: 30px;
+    padding: 16px 36px;
+    font-size: 15px; font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.2s;
+    box-shadow: 0 10px 30px -5px rgba(255,255,255,0.2);
+  }
+  .pomo-ctrl-main:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px -5px rgba(255,255,255,0.3);
+  }
+  .pomo-ctrl-main.paused {
+    background: var(--teal-primary);
+    color: var(--text-primary);
+  }
+
+  /* Sons ambientes */
+  .ambient-section {
+    max-width: 560px; width: 100%;
+    text-align: center;
+  }
+  .ambient-label {
+    color: var(--text-tertiary); font-size: 11px;
+    letter-spacing: 2px; font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .ambient-pills {
+    display: flex; gap: 8px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .ambient-pill {
+    background: rgba(26, 31, 38, 0.6);
+    color: var(--text-secondary);
+    border: 1px solid var(--grafite-card);
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.15s;
+    backdrop-filter: blur(10px);
+  }
+  .ambient-pill:hover {
+    background: var(--grafite-surface); color: var(--text-primary);
+  }
+  .ambient-pill.active {
+    background: rgba(13, 148, 136, 0.2);
+    color: var(--teal-light);
+    border-color: rgba(13, 148, 136, 0.5);
+    font-weight: 500;
+  }
+
+  /* Volume */
+  .volume-row {
+    display: flex; align-items: center; gap: 14px;
+    max-width: 320px; margin: 0 auto;
+  }
+  .volume-slider {
+    flex: 1; height: 4px;
+    background: var(--grafite-surface);
+    border-radius: 2px;
+    position: relative;
+    cursor: pointer;
+  }
+  .volume-fill {
+    position: absolute; left: 0; top: 0; height: 100%;
+    width: 45%;
+    background: var(--teal-light);
+    border-radius: 2px;
+  }
+  .volume-thumb {
+    position: absolute; top: 50%; left: 45%;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--text-primary);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  /* Responsive */
+  @media (max-width: 767.98px) {
+    .timer-ring { width: 280px; height: 280px; }
+    .timer-value { font-size: 68px; letter-spacing: 2px; }
+    .pomo-topbar { padding: 16px 20px; }
+    .pomo-back-link { font-size: 12px; padding: 6px 12px; }
+    .pomo-ctrl-btn { width: 44px; height: 44px; }
+    .pomo-ctrl-main { padding: 14px 28px; font-size: 14px; }
+    .ambient-pill { padding: 6px 12px; font-size: 11px; }
+  }
+  @media (max-width: 575.98px) {
+    .timer-ring { width: 240px; height: 240px; }
+    .timer-value { font-size: 54px; }
+    .subject-chip-pomo { padding: 6px 14px; margin-bottom: 28px; }
+    .subject-chip-text { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Fundo imersivo -->
+<div class="pomo-background">
+  <div class="pomo-blob-lg a"></div>
+  <div class="pomo-blob-lg b"></div>
+  <div class="pomo-blob-lg c"></div>
+</div>
+
+<!-- Top bar -->
+<div class="pomo-topbar">
+  <a href="dashboard.html" class="pomo-back-link">
+    <i class="bi bi-arrow-left"></i>Sair do modo foco
+  </a>
+  <div class="pomo-topbar-right">
+    <div class="app-streak">
+      <i class="bi bi-fire" style="color: var(--warning); font-size: 13px;"></i>
+      <span class="app-streak-num">7 dias</span>
+    </div>
+    <span class="pomo-session-counter" id="sessionCounter">SESSÃO 3/4</span>
+  </div>
+</div>
+
+<!-- Container principal -->
+<div class="pomo-container">
+
+  <!-- Chip matéria -->
+  <div class="subject-chip-pomo">
+    <div class="subject-chip-dot"></div>
+    <span class="subject-chip-text">Estudando · Algoritmos</span>
+  </div>
+
+  <!-- Timer circular -->
+  <div class="timer-ring">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#14B8A6"/>
+          <stop offset="100%" stop-color="#3B82F6"/>
+        </linearGradient>
+      </defs>
+      <circle class="timer-ring-bg" cx="200" cy="200" r="180"/>
+      <circle class="timer-ring-progress" id="timerProgress"
+              cx="200" cy="200" r="180"
+              stroke-dasharray="1131"
+              stroke-dashoffset="622"/>
+    </svg>
+    <div class="timer-content">
+      <div class="timer-value" id="timerValue">13:45</div>
+      <div class="timer-label">TEMPO RESTANTE</div>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div class="pomo-status">
+    <div class="pomo-status-line1" id="statusMain">Em foco · 45% concluído</div>
+    <div class="pomo-status-line2">Pausa de 5 min ao finalizar esta sessão</div>
+  </div>
+
+  <!-- Controles -->
+  <div class="pomo-controls-full">
+    <button class="pomo-ctrl-btn" onclick="resetTimer()" title="Reiniciar">
+      <i class="bi bi-arrow-counterclockwise"></i>
+    </button>
+    <button class="pomo-ctrl-main" id="mainCtrl" onclick="toggleTimer()">
+      <i class="bi bi-pause-fill" id="mainCtrlIcon"></i>
+      <span id="mainCtrlText">Pausar</span>
+    </button>
+    <button class="pomo-ctrl-btn" onclick="skipSession()" title="Pular">
+      <i class="bi bi-skip-forward-fill"></i>
+    </button>
+  </div>
+
+  <!-- Sons ambientes -->
+  <div class="ambient-section">
+    <div class="ambient-label">SOM AMBIENTE</div>
+    <div class="ambient-pills">
+      <button class="ambient-pill active" onclick="selectSound(this, 'rain')">
+        <i class="bi bi-cloud-rain"></i>Chuva
+      </button>
+      <button class="ambient-pill" onclick="selectSound(this, 'cafe')">
+        <i class="bi bi-cup-hot"></i>Café
+      </button>
+      <button class="ambient-pill" onclick="selectSound(this, 'lofi')">
+        <i class="bi bi-music-note-beamed"></i>Lo-fi
+      </button>
+      <button class="ambient-pill" onclick="selectSound(this, 'forest')">
+        <i class="bi bi-tree"></i>Floresta
+      </button>
+      <button class="ambient-pill" onclick="selectSound(this, 'silence')">
+        <i class="bi bi-volume-mute"></i>Silêncio
+      </button>
+    </div>
+
+    <div class="volume-row">
+      <i class="bi bi-volume-down" style="color: var(--text-tertiary); font-size: 14px;"></i>
+      <div class="volume-slider" onclick="setVolume(event, this)">
+        <div class="volume-fill" id="volumeFill"></div>
+        <div class="volume-thumb" id="volumeThumb"></div>
+      </div>
+      <i class="bi bi-volume-up" style="color: var(--text-secondary); font-size: 14px;"></i>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Timer funcional
+  const TOTAL_SECONDS = 25 * 60; // 25 minutos (padrão Pomodoro)
+  let secondsLeft = 13 * 60 + 45; // começa em 13:45
+  let isRunning = true;
+  let timerInterval;
+
+  const timerValue = document.getElementById('timerValue');
+  const timerProgress = document.getElementById('timerProgress');
+  const statusMain = document.getElementById('statusMain');
+  const mainCtrl = document.getElementById('mainCtrl');
+  const mainCtrlIcon = document.getElementById('mainCtrlIcon');
+  const mainCtrlText = document.getElementById('mainCtrlText');
+
+  const CIRCUMFERENCE = 2 * Math.PI * 180; // ≈ 1131
+
+  function updateDisplay() {
+    const minutes = Math.floor(secondsLeft / 60);
+    const seconds = secondsLeft % 60;
+    const pad = n => n.toString().padStart(2, '0');
+    timerValue.textContent = `${pad(minutes)}:${pad(seconds)}`;
+
+    // Progresso do anel
+    const pct = 1 - (secondsLeft / TOTAL_SECONDS);
+    const offset = CIRCUMFERENCE * (1 - pct);
+    timerProgress.style.strokeDashoffset = offset;
+
+    // Status
+    const done = Math.round(pct * 100);
+    statusMain.textContent = isRunning
+      ? `Em foco · ${done}% concluído`
+      : `Pausado · ${done}% concluído`;
+
+    // Ao chegar a zero
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      isRunning = false;
+      statusMain.textContent = '🎉 Sessão concluída! Hora da pausa.';
+      mainCtrlIcon.className = 'bi bi-play-fill';
+      mainCtrlText.textContent = 'Próxima sessão';
+      mainCtrl.classList.add('paused');
+    }
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      if (secondsLeft > 0) {
+        secondsLeft--;
+        updateDisplay();
+      }
+    }, 1000);
+  }
+
+  function toggleTimer() {
+    if (secondsLeft <= 0) {
+      // Reiniciar para próxima sessão
+      secondsLeft = TOTAL_SECONDS;
+      isRunning = true;
+      mainCtrlIcon.className = 'bi bi-pause-fill';
+      mainCtrlText.textContent = 'Pausar';
+      mainCtrl.classList.remove('paused');
+      startTimer();
+      updateDisplay();
+      return;
+    }
+
+    isRunning = !isRunning;
+    if (isRunning) {
+      mainCtrlIcon.className = 'bi bi-pause-fill';
+      mainCtrlText.textContent = 'Pausar';
+      mainCtrl.classList.remove('paused');
+      startTimer();
+    } else {
+      mainCtrlIcon.className = 'bi bi-play-fill';
+      mainCtrlText.textContent = 'Retomar';
+      mainCtrl.classList.add('paused');
+      clearInterval(timerInterval);
+    }
+    updateDisplay();
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    secondsLeft = TOTAL_SECONDS;
+    isRunning = true;
+    mainCtrlIcon.className = 'bi bi-pause-fill';
+    mainCtrlText.textContent = 'Pausar';
+    mainCtrl.classList.remove('paused');
+    startTimer();
+    updateDisplay();
+  }
+
+  function skipSession() {
+    clearInterval(timerInterval);
+    secondsLeft = 0;
+    updateDisplay();
+  }
+
+  function selectSound(el, sound) {
+    document.querySelectorAll('.ambient-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    console.log('Som selecionado:', sound);
+  }
+
+  function setVolume(e, slider) {
+    const rect = slider.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const pct = Math.max(0, Math.min(100, (x / rect.width) * 100));
+    document.getElementById('volumeFill').style.width = pct + '%';
+    document.getElementById('volumeThumb').style.left = pct + '%';
+  }
+
+  // Inicia automaticamente
+  updateDisplay();
+  startTimer();
+</script>
+
+</body>
+</html>
